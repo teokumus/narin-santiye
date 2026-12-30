@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narin Yapı Denetim Şantiye Defteri</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        body.auth-locked > header,
+        body.auth-locked > main {
+            display: none !important;
+        }
+
+        @keyframes legoDrop1 {
+            0%, 4% { opacity: 0; transform: translateY(-42px) scale(0.92); }
+            12%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoDrop2 {
+            0%, 14% { opacity: 0; transform: translateY(-46px) scale(0.92); }
+            22%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoDrop3 {
+            0%, 24% { opacity: 0; transform: translateY(-50px) scale(0.92); }
+            32%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoDrop4 {
+            0%, 34% { opacity: 0; transform: translateY(-54px) scale(0.92); }
+            42%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoDrop5 {
+            0%, 44% { opacity: 0; transform: translateY(-58px) scale(0.92); }
+            52%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoDrop6 {
+            0%, 54% { opacity: 0; transform: translateY(-62px) scale(0.92); }
+            62%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoRoofDrop {
+            0%, 64% { opacity: 0; transform: translateY(-68px) scale(0.9); }
+            73%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+            96%, 100% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        }
+        @keyframes legoProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes dotPulse {
+            0%, 20% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        .lego-brick-1 { animation: legoDrop1 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-brick-2 { animation: legoDrop2 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-brick-3 { animation: legoDrop3 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-brick-4 { animation: legoDrop4 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-brick-5 { animation: legoDrop5 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-brick-6 { animation: legoDrop6 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-roof { animation: legoRoofDrop 4s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .lego-progress-bar { animation: legoProgress 8s linear forwards; }
+        .loading-dot-1 { animation: dotPulse 1.4s infinite 0s; }
+        .loading-dot-2 { animation: dotPulse 1.4s infinite 0.25s; }
+        .loading-dot-3 { animation: dotPulse 1.4s infinite 0.5s; }
+
+
+        /* --- KARANLIK MOD (DARK MODE) --- */
+        html.dark body {
+            background-color: #0b1120 !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark ::-webkit-scrollbar-track { background: #0f172a; }
+        html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+        .font-brand {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        html.dark header {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        html.dark header h1 { color: #f8fafc !important; }
+        html.dark #headerBrandPill {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark #headerBrandIconWrap {
+            background-color: rgba(79, 70, 229, 0.22) !important;
+            border-color: rgba(129, 140, 248, 0.45) !important;
+            color: #818cf8 !important;
+        }
+        html.dark #headerBrandSubtitle {
+            color: #cbd5e1 !important;
+        }
+        html.dark #darkModeToggleBtn {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        html.dark #datePickerBtn {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark #datePickerBtn:hover { background-color: #273449 !important; }
+        html.dark #datePickerLabel { color: #f1f5f9 !important; }
+        html.dark #darkModeToggleBtn {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark #themeSwitchKnob {
+            transform: translateX(1.75rem);
+            background-color: #0f172a !important;
+            box-shadow: 0 0 0 1px #475569;
+        }
+        html.dark #themeSunIcon {
+            color: #64748b !important;
+        }
+        html.dark #themeMoonIcon {
+            color: #38bdf8 !important;
+        }
+
+        /* Modallar ve Beyaz Kartlar */
+        html.dark #loginCard,
+        html.dark #legoLoadingScreen,
+        html.dark #searchPanel,
+        html.dark #emptyState,
+        html.dark #historyEmptyState,
+        html.dark #calendarModal > div,
+        html.dark #supervisorModal > div,
+        html.dark #taskModal > div {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark #taskModal .border-slate-100,
+        html.dark #calendarModal .border-slate-100,
+        html.dark #supervisorModal .border-slate-100 {
+            border-color: #1e293b !important;
+        }
+        html.dark #taskModal .bg-white,
+        html.dark #calendarModal .bg-slate-50 {
+            background-color: #0f172a !important;
+        }
+        html.dark #supervisorModal .bg-emerald-50\/70 {
+            background-color: rgba(6, 78, 59, 0.35) !important;
+        }
+        html.dark #supervisorModal .text-emerald-950 { color: #d1fae5 !important; }
+        html.dark #supervisorModal button[data-supervisor-choice] {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark #supervisorModal button[data-supervisor-choice]:hover {
+            background-color: rgba(6, 78, 59, 0.4) !important;
+            border-color: #10b981 !important;
+        }
+        html.dark #calMonthYear,
+        html.dark #modalTitle,
+        html.dark #dailyTasksSection h2,
+        html.dark #historySection h2 {
+            color: #f8fafc !important;
+        }
+        html.dark #calPrevMonth,
+        html.dark #calNextMonth { color: #cbd5e1 !important; }
+        html.dark #calPrevMonth:hover,
+        html.dark #calNextMonth:hover { background-color: #1e293b !important; }
+        html.dark #calDaysGrid button.text-slate-700 { color: #e2e8f0 !important; }
+        html.dark #calDaysGrid button.text-slate-700:hover { background-color: #1e293b !important; }
+
+        /* Form Inputları ve Butonları */
+        html.dark input[type="text"],
+        html.dark input[type="password"],
+        html.dark input[type="search"],
+        html.dark button[data-open-modal-date] {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+        html.dark input::placeholder { color: #64748b !important; }
+        html.dark label { color: #cbd5e1 !important; }
+        html.dark #cancelModalBtn,
+        html.dark #closeSearchBtn {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+        /* Ana Kategori Butonları */
+        html.dark button[data-open-category="beton"] {
+            background-color: rgba(120, 53, 15, 0.25) !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+            color: #fef3c7 !important;
+        }
+        html.dark button[data-open-category="donati"] {
+            background-color: rgba(49, 46, 129, 0.35) !important;
+            border-color: rgba(99, 102, 241, 0.45) !important;
+            color: #e0e7ff !important;
+        }
+        html.dark button[data-open-category="vize"] {
+            background-color: rgba(6, 78, 59, 0.35) !important;
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            color: #d1fae5 !important;
+        }
+        html.dark #openSearchBtn {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark #openPrintBtn {
+            background-color: rgba(49, 46, 129, 0.35) !important;
+            border-color: rgba(99, 102, 241, 0.45) !important;
+            color: #e0e7ff !important;
+        }
+
+        /* Görev Kartları */
+        html.dark #taskList article.bg-white,
+        html.dark #historyList article.bg-white {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        html.dark #taskList article.bg-white h4,
+        html.dark #historyList article.bg-white h4 {
+            color: #f8fafc !important;
+        }
+        html.dark #taskList article.bg-white .bg-slate-50,
+        html.dark #historyList article.bg-white .bg-slate-50 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark #taskList article.bg-white .text-slate-500,
+        html.dark #historyList article.bg-white .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        html.dark #taskList article.bg-white .text-slate-800,
+        html.dark #historyList article.bg-white .text-slate-800 {
+            color: #e2e8f0 !important;
+        }
+        html.dark #taskList article.bg-white .border-slate-100,
+        html.dark #historyList article.bg-white .border-slate-100 {
+            border-color: #1e293b !important;
+        }
+        /* Tamamlanmış Kartlar (Karanlık Mod) */
+        html.dark #taskList article.bg-emerald-200,
+        html.dark #historyList article.bg-emerald-200 {
+            background-color: rgba(6, 78, 59, 0.55) !important;
+            border-color: #10b981 !important;
+        }
+        html.dark #taskList article.bg-emerald-200 h4,
+        html.dark #historyList article.bg-emerald-200 h4 {
+            color: #ecfdf5 !important;
+        }
+        html.dark #taskList article.bg-emerald-200 .bg-emerald-100\/90,
+        html.dark #historyList article.bg-emerald-200 .bg-emerald-100\/90 {
+            background-color: rgba(6, 95, 70, 0.5) !important;
+            border-color: rgba(52, 211, 153, 0.4) !important;
+        }
+        html.dark #taskList article.bg-emerald-200 .text-emerald-900,
+        html.dark #historyList article.bg-emerald-200 .text-emerald-900 {
+            color: #a7f3d0 !important;
+        }
+        html.dark #taskList article.bg-emerald-200 .text-emerald-950,
+        html.dark #historyList article.bg-emerald-200 .text-emerald-950 {
+            color: #ecfdf5 !important;
+        }
+        /* Saat Slot Butonları (Boş olanlar) */
+        html.dark #betonTimeSlotsGrid button.bg-slate-50,
+        html.dark #vizeTimeSlotsGrid button.bg-slate-50 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        /* Kategori Liste Başlıkları */
+        html.dark #taskList .bg-amber-50,
+        html.dark #historyList .bg-amber-50 {
+            background-color: rgba(120, 53, 15, 0.3) !important;
+            border-color: rgba(245, 158, 11, 0.4) !important;
+            color: #fde68a !important;
+        }
+        html.dark #taskList .bg-indigo-50,
+        html.dark #historyList .bg-indigo-50 {
+            background-color: rgba(49, 46, 129, 0.35) !important;
+            border-color: rgba(99, 102, 241, 0.45) !important;
+            color: #c7d2fe !important;
+        }
+        html.dark #taskList .bg-emerald-50,
+        html.dark #historyList .bg-emerald-50 {
+            background-color: rgba(6, 78, 59, 0.35) !important;
+            border-color: rgba(16, 185, 129, 0.45) !important;
+            color: #a7f3d0 !important;
+        }
+        html.dark #emptyState p,
+        html.dark #historyEmptyState p { color: #94a3b8 !important; }
+        html.dark #emptyState .bg-slate-100 {
+            background-color: #1e293b !important;
+            color: #64748b !important;
+        }
+
+        /* Yazdırırken daima beyaz kağıt / siyah yazı */
+        @media print {
+            html.dark body,
+            html.dark #printSheet {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+        }
+
+        @media screen {
+            #printSheet { display: none; }
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                overflow: hidden !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body > *:not(#printSheet) {
+                display: none !important;
+            }
+            #printSheet {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                display: flex !important;
+                flex-direction: column;
+                box-sizing: border-box;
+                width: 12cm;
+                height: 15cm;
+                margin: 0 !important;
+                padding: 0;
+                background: #ffffff;
+                color: #0f172a;
+                overflow: hidden;
+            }
+            #printSheet .print-frame {
+                box-sizing: border-box;
+                width: 100%;
+                height: 100%;
+                border: 1.5pt solid #000000;
+                padding: 0.3cm 0.35cm;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+            #printSheet .print-header {
+                text-align: center;
+                border-bottom: 1pt solid #000000;
+                padding-bottom: 4pt;
+                margin-bottom: 6pt;
+            }
+            #printSheet .print-title {
+                font-size: 11pt;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                margin: 0;
+            }
+            #printSheet .print-meta {
+                display: flex;
+                justify-content: space-between;
+                font-size: 7.5pt;
+                font-weight: 600;
+                margin-top: 3pt;
+            }
+            #printSheet .print-body {
+                flex: 1;
+                min-height: 0;
+                overflow: hidden;
+            }
+            #printSheet .print-section {
+                margin-bottom: 7pt;
+            }
+            #printSheet .print-section:last-child {
+                margin-bottom: 0;
+            }
+            #printSheet .print-section-title {
+                font-size: 8.5pt;
+                font-weight: 700;
+                border-bottom: 1pt solid #000000;
+                padding-bottom: 1.5pt;
+                margin-bottom: 3pt;
+            }
+            #printSheet .print-row {
+                font-size: 7.8pt;
+                line-height: 1.3;
+                padding: 2pt 0;
+                border-bottom: 0.5pt solid #cbd5e1;
+                word-break: break-word;
+            }
+            #printSheet .print-row:last-child {
+                border-bottom: none;
+            }
+            #printSheet .print-empty {
+                font-size: 7.5pt;
+                color: #475569;
+                font-style: italic;
+                padding: 2pt 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col overflow-x-hidden auth-locked">
+
+    <!-- TEK GİRİŞ EKRANI (HER HAFTA PAZAR GÜNÜ OTOMATİK ÇIKIŞ YAPILIR) -->
+    <div id="loginOverlay" class="fixed inset-0 z-[100] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 z-[110] px-3 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-white text-xs font-semibold tracking-wide shadow-sm select-none">
+            sürüm : 0.1
+        </div>
+        <div id="loginCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-4 bg-indigo-600 text-white flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/>
+                        <rect width="16" height="20" x="4" y="2" rx="2"/><path d="M16 2v20"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="text-base font-bold leading-tight">Giriş Yap</h2>
+                    <p class="text-xs text-indigo-100 truncate">Narin Yapı Denetim Şantiye Defteri</p>
+                </div>
+            </div>
+
+            <form id="loginForm" class="p-5 space-y-4" novalidate>
+                <div>
+                    <label for="loginUsername" class="block text-xs font-semibold text-slate-600 mb-1">Kullanıcı Adı</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        placeholder="Kullanıcı adı"
+                        class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                    >
+                </div>
+
+                <div>
+                    <label for="loginPassword" class="block text-xs font-semibold text-slate-600 mb-1">Şifre</label>
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            autocomplete="current-password"
+                            placeholder="Şifre"
+                            class="w-full min-h-[46px] pl-3.5 pr-12 py-2 rounded-xl border border-slate-300 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                        >
+                        <button
+                            type="button"
+                            id="togglePasswordBtn"
+                            aria-label="Şifreyi göster"
+                            aria-pressed="false"
+                            class="absolute right-1.5 min-w-[38px] min-h-[38px] rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition cursor-pointer"
+                        >
+                            <svg id="eyeOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg id="eyeClosedIcon" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                                <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                                <path d="m2 2 20 20"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+                <button
+                    type="submit"
+                    class="w-full min-h-[48px] rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+                >
+                    Giriş Yap
+                </button>
+            </form>
+        </div>
+
+        <!-- LEGO EV YAPIMI GİRİŞ ANİMASYONU -->
+        <div id="legoLoadingScreen" class="hidden bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden px-6 py-8 flex flex-col items-center text-center">
+            <div class="w-44 h-40 flex items-center justify-center mb-3">
+                <svg class="w-full h-full overflow-visible" viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Zemin Tablası -->
+                    <rect x="20" y="128" width="140" height="10" rx="3" fill="#CBD5E1"/>
+                    <rect x="30" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+                    <rect x="50" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+                    <rect x="70" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+                    <rect x="90" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+                    <rect x="110" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+                    <rect x="130" y="124" width="12" height="4" rx="1" fill="#CBD5E1"/>
+
+                    <!-- 1. Sıra Sol (Sarı Lego) -->
+                    <g class="lego-brick-1">
+                        <rect x="36" y="108" width="52" height="20" rx="2.5" fill="#F59E0B"/>
+                        <rect x="42" y="103" width="10" height="5" rx="1" fill="#D97706"/>
+                        <rect x="58" y="103" width="10" height="5" rx="1" fill="#D97706"/>
+                        <rect x="74" y="103" width="10" height="5" rx="1" fill="#D97706"/>
+                        <rect x="36" y="108" width="52" height="4" rx="1" fill="#FBBF24" opacity="0.6"/>
+                    </g>
+
+                    <!-- 1. Sıra Sağ (Mavi Lego) -->
+                    <g class="lego-brick-2">
+                        <rect x="90" y="108" width="52" height="20" rx="2.5" fill="#4F46E5"/>
+                        <rect x="96" y="103" width="10" height="5" rx="1" fill="#4338CA"/>
+                        <rect x="112" y="103" width="10" height="5" rx="1" fill="#4338CA"/>
+                        <rect x="128" y="103" width="10" height="5" rx="1" fill="#4338CA"/>
+                        <rect x="90" y="108" width="52" height="4" rx="1" fill="#818CF8" opacity="0.45"/>
+                    </g>
+
+                    <!-- 2. Sıra Sol (Kırmızı Lego) -->
+                    <g class="lego-brick-3">
+                        <rect x="36" y="88" width="38" height="20" rx="2.5" fill="#EF4444"/>
+                        <rect x="42" y="83" width="10" height="5" rx="1" fill="#DC2626"/>
+                        <rect x="58" y="83" width="10" height="5" rx="1" fill="#DC2626"/>
+                        <rect x="36" y="88" width="38" height="4" rx="1" fill="#F87171" opacity="0.5"/>
+                    </g>
+
+                    <!-- 2. Sıra Orta (Kapı / Yeşil Lego) -->
+                    <g class="lego-brick-4">
+                        <rect x="76" y="88" width="26" height="40" rx="2.5" fill="#10B981"/>
+                        <rect x="81" y="83" width="16" height="5" rx="1" fill="#059669"/>
+                        <circle cx="96" cy="110" r="2.2" fill="#FEF08A"/>
+                        <rect x="76" y="88" width="26" height="4" rx="1" fill="#34D399" opacity="0.5"/>
+                    </g>
+
+                    <!-- 2. Sıra Sağ (Sarı Lego) -->
+                    <g class="lego-brick-4">
+                        <rect x="104" y="88" width="38" height="20" rx="2.5" fill="#F59E0B"/>
+                        <rect x="110" y="83" width="10" height="5" rx="1" fill="#D97706"/>
+                        <rect x="126" y="83" width="10" height="5" rx="1" fill="#D97706"/>
+                        <rect x="104" y="88" width="38" height="4" rx="1" fill="#FBBF24" opacity="0.6"/>
+                    </g>
+
+                    <!-- 3. Sıra Üst Duvar & Pencereler -->
+                    <g class="lego-brick-5">
+                        <rect x="36" y="68" width="106" height="20" rx="2.5" fill="#6366F1"/>
+                        <rect x="46" y="72" width="16" height="12" rx="1.5" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <rect x="116" y="72" width="16" height="12" rx="1.5" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <rect x="82" y="72" width="14" height="12" rx="1.5" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- 4. Sıra Kırmızı Üst Kiriş -->
+                    <g class="lego-brick-6">
+                        <rect x="44" y="54" width="90" height="14" rx="2.5" fill="#DC2626"/>
+                        <rect x="52" y="49" width="10" height="5" rx="1" fill="#B91C1C"/>
+                        <rect x="70" y="49" width="10" height="5" rx="1" fill="#B91C1C"/>
+                        <rect x="88" y="49" width="10" height="5" rx="1" fill="#B91C1C"/>
+                        <rect x="106" y="49" width="10" height="5" rx="1" fill="#B91C1C"/>
+                    </g>
+
+                    <!-- Çatı (Üçgen Lego Çatı) -->
+                    <g class="lego-roof">
+                        <path d="M24 58L89 18L154 58H24Z" fill="#EF4444" stroke="#B91C1C" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="114" y="24" width="12" height="18" rx="2" fill="#475569"/>
+                        <rect x="112" y="20" width="16" height="5" rx="1.5" fill="#334155"/>
+                    </g>
+                </svg>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-900 mb-1">Narin Yapı Denetim</h3>
+            <p class="text-sm font-semibold text-indigo-600 mb-4 flex items-center justify-center gap-0.5">
+                <span>Giriş yapılıyor</span>
+                <span class="loading-dot-1">.</span>
+                <span class="loading-dot-2">.</span>
+                <span class="loading-dot-3">.</span>
+            </p>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="legoProgressBar" class="h-full bg-indigo-600 rounded-full w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. ÜST KISIM: Sade Başlık ve Özel Tek Dokunuşlu Tarih Seçici -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-2xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+            <div id="headerBrandPill" class="w-full rounded-full bg-slate-100 border border-slate-200/90 px-2.5 sm:px-3 py-2 flex items-center justify-between gap-2.5 mb-3 shadow-sm transition-colors duration-200">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="headerBrandIconWrap" class="w-10 h-10 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0 transition-colors duration-200">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 20h16"/>
+                            <path d="M6 20V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v14"/>
+                            <path d="M15 10h2a2 2 0 0 1 2 2v8"/>
+                            <path d="M9.5 8h2"/>
+                            <path d="M9.5 12h2"/>
+                            <path d="M9.5 16h2"/>
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <h1 class="font-brand text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">
+                            Narin Yapı Denetim
+                        </h1>
+                        <p id="headerBrandSubtitle" class="font-brand text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide leading-tight truncate">
+                            Şantiye Defteri
+                        </p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    id="darkModeToggleBtn"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="Karanlık modu aç/kapat"
+                    title="Karanlık / Aydınlık Mod"
+                    class="relative w-16 h-9 rounded-full p-1 bg-slate-200 border border-slate-300 flex items-center justify-between shrink-0 transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                    <span class="relative z-10 w-7 h-7 flex items-center justify-center text-amber-500">
+                        <svg id="themeSunIcon" class="w-4 h-4 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                    </span>
+                    <span class="relative z-10 w-7 h-7 flex items-center justify-center text-slate-500">
+                        <svg id="themeMoonIcon" class="w-4 h-4 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                    <span id="themeSwitchKnob" class="absolute top-1 left-1 w-7 h-7 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out translate-x-0"></span>
+                </button>
+            </div>
+
+            <!-- Sade Tarih Seçici Kutusu (GG.AA.YYYY) -->
+            <button
+                type="button"
+                id="datePickerBtn"
+                aria-label="Tarih seçin"
+                class="w-full min-h-[48px] bg-slate-50 hover:bg-slate-100 active:scale-[0.99] border border-slate-300 rounded-xl px-4 py-2.5 flex items-center justify-between transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            >
+                <span class="w-5 h-5 shrink-0" aria-hidden="true"></span>
+                <span id="datePickerLabel" class="font-bold text-slate-800 text-base tracking-wide">25.12.2026</span>
+                <svg class="w-5 h-5 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5 pb-10">
+
+        <!-- 2. ORTA KISIM: Alt Alta 3 Kategori Butonu -->
+        <section class="space-y-3 mb-6">
+            <button
+                type="button"
+                data-open-category="beton"
+                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+            >
+                <span class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 10.5c0-1.1.7-2 1.8-2.3l6.8-1.9c1.2-.3 2.4.5 2.7 1.7l.7 2.8c.3 1.2-.5 2.4-1.7 2.7L6.5 15.4c-1.2.3-2.4-.5-2.7-1.7L3 10.5z"/>
+                            <path d="M6.8 7.6l1.7 6.8"/>
+                            <path d="M10.4 6.6l1.7 6.8"/>
+                            <path d="M2 16h19"/>
+                            <path d="M15 16v-4.5c0-.6.4-1 1-1h2.4c.4 0 .8.2 1 .6l1.3 2.4c.2.3.3.6.3 1V16"/>
+                            <path d="M16.5 12h2.2l.8 1.5h-3z"/>
+                            <circle cx="6.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+                            <circle cx="6.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
+                            <circle cx="17.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+                            <circle cx="17.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <span>Beton Listesi</span>
+                </span>
+            </button>
+
+            <button
+                type="button"
+                data-open-category="donati"
+                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+            >
+                <span class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="16" x2="20" y2="16"/>
+                            <line x1="8" y1="4" x2="8" y2="20"/>
+                            <line x1="12" y1="4" x2="12" y2="20"/>
+                            <line x1="16" y1="4" x2="16" y2="20"/>
+                        </svg>
+                    </span>
+                    <span>Donatı Kontrolü</span>
+                </span>
+            </button>
+
+            <button
+                type="button"
+                data-open-category="vize"
+                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+            >
+                <span class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            <path d="m9 14 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    <span>Vize Kontrolü</span>
+                </span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-3">
+                <button
+                    type="button"
+                    id="openSearchBtn"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 font-bold text-base flex items-center justify-start gap-2.5 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </span>
+                    <span class="truncate">Ara</span>
+                </button>
+                <button
+                    type="button"
+                    id="openPrintBtn"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-bold text-base flex items-center justify-start gap-2.5 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 6 2 18 2 18 9"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                    </span>
+                    <span class="truncate">Yazdır</span>
+                </button>
+            </div>
+
+            <!-- Arama Kutusu Paneli -->
+            <div id="searchPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2">
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 min-w-0">
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="İşin adını yazın (ör. Yılmaz, Sümer...)"
+                            autocomplete="off"
+                            class="w-full min-h-[46px] pl-3.5 pr-9 py-2 rounded-xl border border-slate-300 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-600 focus:border-slate-600 transition"
+                        >
+                        <button
+                            type="button"
+                            id="clearSearchBtn"
+                            aria-label="Aramayı temizle"
+                            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] rounded-lg text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        id="closeSearchBtn"
+                        class="min-h-[46px] px-3.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold cursor-pointer shrink-0"
+                    >
+                        Kapat
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bildirim (Toast) -->
+        <div id="statusToast" class="hidden mb-4 px-4 py-3 rounded-xl text-sm font-medium border flex items-center justify-between gap-2">
+            <span id="statusToastText"></span>
+            <button type="button" id="closeToastBtn" class="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center opacity-70 hover:opacity-100 rounded-lg cursor-pointer" aria-label="Bildirimi kapat">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 4. GÜNLÜK İŞLER LİSTESİ -->
+        <section id="dailyTasksSection">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m3 17 2 2 4-4"/>
+                        <path d="m3 7 2 2 4-4"/>
+                        <path d="M13 6h8"/>
+                        <path d="M13 12h8"/>
+                        <path d="M13 18h8"/>
+                    </svg>
+                    <span>Günlük İşler</span>
+                </h2>
+            </div>
+
+            <div id="taskList" class="space-y-4"></div>
+
+            <div id="emptyState" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                    </svg>
+                </div>
+                <p class="text-sm font-semibold text-slate-600">Bu tarih için henüz iş eklenmemiş.</p>
+            </div>
+        </section>
+
+        <!-- 5. GEÇMİŞTE YAPILAN İŞLER (ARAMA SONUÇ PANELİ) -->
+        <section id="historySection" class="hidden mt-7">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span>Geçmişte Yapılan İşler</span>
+                </h2>
+                <span id="historyResultCount" class="text-xs font-bold text-slate-500">0 kayıt</span>
+            </div>
+
+            <div id="historyList" class="space-y-4"></div>
+
+            <div id="historyEmptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+                <p class="text-sm font-semibold text-slate-600">Aranan isimle eşleşen kayıt bulunamadı.</p>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ÖZEL TAKVİM MODALI (Hem ana ekran hem düzenleme modalı için) -->
+    <div id="calendarModal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xs overflow-hidden">
+            <div class="flex items-center justify-between px-3 py-3 border-b border-slate-100 bg-slate-50">
+                <button type="button" id="calPrevMonth" aria-label="Önceki ay" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-200 active:scale-95 transition cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h3 id="calMonthYear" class="text-base font-bold text-slate-900">Aralık 2026</h3>
+                <button type="button" id="calNextMonth" aria-label="Sonraki ay" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-700 hover:bg-slate-200 active:scale-95 transition cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="grid grid-cols-7 text-center px-3 pt-3 pb-1 text-xs font-bold text-slate-400">
+                <span>P</span><span>S</span><span>Ç</span><span>P</span><span>C</span><span>C</span><span>P</span>
+            </div>
+            <div id="calDaysGrid" class="grid grid-cols-7 gap-1 px-3 pb-4 text-center"></div>
+        </div>
+    </div>
+
+    <!-- SAHA SORUMLUSU SEÇİM MODALI (Tik atılınca açılır) -->
+    <div id="supervisorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xs overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70">
+                <h3 class="font-bold text-emerald-950 text-base">Saha Sorumlusu</h3>
+                <button type="button" id="closeSupervisorModalBtn" class="min-w-[40px] min-h-[40px] -mr-2 text-slate-500 hover:text-slate-700 flex items-center justify-center rounded-xl cursor-pointer" aria-label="Kapat">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-4 space-y-2.5">
+                <button type="button" data-supervisor-choice="Ö. ARGÜN" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-900 font-bold text-sm transition active:scale-[0.98] cursor-pointer text-left flex items-center justify-between">
+                    <span>Ö. ARGÜN</span>
+                    <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+                <button type="button" data-supervisor-choice="T. OKUMUŞ" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-900 font-bold text-sm transition active:scale-[0.98] cursor-pointer text-left flex items-center justify-between">
+                    <span>T. OKUMUŞ</span>
+                    <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </button>
+                <div class="flex items-center gap-2 pt-0.5">
+                    <input type="text" id="customSupervisorInput" maxlength="100" placeholder="İsim yazın..." class="flex-1 min-w-0 min-h-[48px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                    <button type="button" id="saveCustomSupervisorBtn" aria-label="Kaydet" title="Kaydet" class="min-w-[48px] min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL: EKLEME / DÜZENLEME PENCERESİ (Üst ve alt sabit, orta kaydırılabilir) -->
+    <div id="taskModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modalIconWrap" class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0"></span>
+                    <div class="min-w-0">
+                        <h3 id="modalTitle" class="font-bold text-slate-900 text-base truncate">Kategori</h3>
+                        <p id="modalDateSubtitle" class="text-xs text-slate-500 font-medium">25.12.2026</p>
+                    </div>
+                </div>
+                <button type="button" id="closeModalBtn" class="min-w-[44px] min-h-[44px] -mr-2 text-slate-400 hover:text-slate-600 flex items-center justify-center rounded-xl cursor-pointer" aria-label="Pencereyi kapat">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <form id="taskForm" class="flex-1 min-h-0 flex flex-col overflow-hidden" novalidate>
+                <div class="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 space-y-3.5">
+                    <!-- Vize Kontrolü Alanları -->
+                    <div id="defaultFieldsWrap" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarih *</label>
+                            <button type="button" data-open-modal-date="vize" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-sm font-bold text-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <span id="vizeDateLabel">25.12.2026</span>
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Saat *</label>
+                            <input type="hidden" id="vizeSaat" value="">
+                            <input type="hidden" id="vizeTimeSlot" value="">
+                            <div id="vizeTimeSlotsGrid" class="grid grid-cols-3 gap-1.5"></div>
+                            <p id="vizeSelectedSlotInfo" class="mt-1.5 text-[11px] font-medium text-slate-500">Lütfen boş bir saat kutucuğu seçin.</p>
+                        </div>
+                        <div>
+                            <label for="vizeIsinAdi" class="block text-xs font-semibold text-slate-600 mb-1">İşin Adı *</label>
+                            <input type="text" id="vizeIsinAdi" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label for="vizeKonum" class="block text-xs font-semibold text-slate-600 mb-1">Konum</label>
+                            <input type="text" id="vizeKonum" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label for="vizeAdi" class="block text-xs font-semibold text-slate-600 mb-1">Vize Adı</label>
+                            <input type="text" id="vizeAdi" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                        <div>
+                            <label for="vizeBelediye" class="block text-xs font-semibold text-slate-600 mb-1">Belediye</label>
+                            <input type="text" id="vizeBelediye" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Donatı Kontrolü Alanları -->
+                    <div id="donatiFieldsWrap" class="hidden space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarih *</label>
+                            <button type="button" data-open-modal-date="donati" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-sm font-bold text-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <span id="donatiDateLabel">25.12.2026</span>
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                        </div>
+                        <div>
+                            <label for="donatiIsinAdi" class="block text-xs font-semibold text-slate-600 mb-1">İşin Adı *</label>
+                            <input type="text" id="donatiIsinAdi" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="donatiKonum" class="block text-xs font-semibold text-slate-600 mb-1">Konum</label>
+                            <input type="text" id="donatiKonum" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                        <div>
+                            <label for="donatiYapiElemani" class="block text-xs font-semibold text-slate-600 mb-1">Yapı Elemanı</label>
+                            <input type="text" id="donatiYapiElemani" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Beton Listesi Alanları -->
+                    <div id="betonFieldsWrap" class="hidden space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarih *</label>
+                            <button type="button" data-open-modal-date="beton" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-sm font-bold text-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <span id="betonDateLabel">25.12.2026</span>
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Saat *</label>
+                            <input type="hidden" id="betonSaat" value="">
+                            <input type="hidden" id="betonTimeSlot" value="">
+                            <div id="betonTimeSlotsGrid" class="grid grid-cols-5 gap-1.5"></div>
+                            <p id="betonSelectedSlotInfo" class="mt-1.5 text-[11px] font-medium text-slate-500">Lütfen boş bir saat kutucuğu seçin.</p>
+                        </div>
+                        <div>
+                            <label for="betonIsinAdi" class="block text-xs font-semibold text-slate-600 mb-1">İşin Adı *</label>
+                            <input type="text" id="betonIsinAdi" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                        </div>
+                        <div>
+                            <label for="betonKonum" class="block text-xs font-semibold text-slate-600 mb-1">Konum</label>
+                            <input type="text" id="betonKonum" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                        </div>
+                        <div>
+                            <label for="betonYapiElemani" class="block text-xs font-semibold text-slate-600 mb-1">Yapı Elemanı</label>
+                            <input type="text" id="betonYapiElemani" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                        </div>
+                        <div>
+                            <label for="betonLaboratuvar" class="block text-xs font-semibold text-slate-600 mb-1">Laboratuvar</label>
+                            <input type="text" id="betonLaboratuvar" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-4 py-3 border-t border-slate-100 bg-white flex flex-col-reverse sm:flex-row justify-end gap-2 shrink-0">
+                    <button type="button" id="cancelModalBtn" class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition cursor-pointer">İptal</button>
+                    <button type="submit" id="saveModalBtn" class="min-h-[44px] px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 active:scale-[0.98] transition cursor-pointer">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- 12x15 CM YAZDIRMA ŞABLONU (Siyah kesim çerçeveli, tik/lab/belediye/imza yok, ok işaretli) -->
+    <div id="printSheet" aria-hidden="true">
+        <div class="print-frame">
+            <div class="print-header">
+                <h2 class="print-title">NARİN YAPI DENETİM ŞANTİYE DEFTERİ</h2>
+                <div class="print-meta">
+                    <span>Tarih: <span id="printDateLabel"></span></span>
+                    <span>Günlük Saha Denetim Raporu</span>
+                </div>
+            </div>
+            <div id="printBody" class="print-body"></div>
+        </div>
+    </div>
+
+    <!-- UYGULAMA MANTIĞI -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            query,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-lxpW07tvVq4PkwCIU0KJMiAeNxBk5Aw",
+            authDomain: "gunluk-is-listesi.firebaseapp.com",
+            projectId: "gunluk-is-listesi",
+            storageBucket: "gunluk-is-listesi.firebasestorage.app",
+            messagingSenderId: "137673877578",
+            appId: "1:137673877578:web:9e09b76e47309a57155eb3"
+        };
+
+        const LOCAL_STORAGE_KEY = 'gunluk_calisma_listesi_tasks_v1';
+        let db = null;
+        let firebaseReady = false;
+        let unsubscribeTasks = null;
+        let allTasks = [];
+        let isSaving = false;
+        let selectedDate = '';
+        let modalDate = '';
+        let calendarMode = 'main'; // 'main' | 'modal'
+        let activeCategory = 'beton';
+        let editingTaskId = null;
+        let expandedTaskId = null;
+        let pendingSupervisorTaskId = null;
+
+        let calendarViewYear = 2026;
+        let calendarViewMonth = 11;
+        let toastTimer = null;
+
+        function deduplicateTasks(tasks) {
+            const taskMap = new Map();
+            for (const task of tasks) {
+                if (task && task.id) {
+                    taskMap.set(String(task.id), task);
+                }
+            }
+            return Array.from(taskMap.values());
+        }
+
+        function loadLocalTasks() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? deduplicateTasks(parsed) : [];
+            } catch (err) {
+                console.warn('Yerel veri okunamadı:', err);
+                return [];
+            }
+        }
+
+        function saveLocalTasks(tasks) {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(deduplicateTasks(tasks)));
+            } catch (err) {
+                console.warn('Yerel veri yazılamadı:', err);
+            }
+        }
+
+        function getLocalISODate(dateObj) {
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function formatDisplayDate(isoDate) {
+            const parts = String(isoDate || '').split('-');
+            if (parts.length !== 3) return String(isoDate || '');
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+
+        const todayDateObj = new Date();
+        const todayISO = getLocalISODate(todayDateObj);
+        selectedDate = todayISO;
+        modalDate = todayISO;
+        calendarViewYear = todayDateObj.getFullYear();
+        calendarViewMonth = todayDateObj.getMonth();
+
+        const MONTH_NAMES_TR = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+        ];
+
+        const CATEGORY_ORDER = ['beton', 'donati', 'vize'];
+        const CATEGORIES = {
+            beton: {
+                label: 'Beton Listesi',
+                iconHTML: (sizeClass = 'w-5 h-5') => `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5c0-1.1.7-2 1.8-2.3l6.8-1.9c1.2-.3 2.4.5 2.7 1.7l.7 2.8c.3 1.2-.5 2.4-1.7 2.7L6.5 15.4c-1.2.3-2.4-.5-2.7-1.7L3 10.5z"/><path d="M6.8 7.6l1.7 6.8"/><path d="M10.4 6.6l1.7 6.8"/><path d="M2 16h19"/><path d="M15 16v-4.5c0-.6.4-1 1-1h2.4c.4 0 .8.2 1 .6l1.3 2.4c.2.3.3.6.3 1V16"/><path d="M16.5 12h2.2l.8 1.5h-3z"/><circle cx="6.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/><circle cx="6.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/><circle cx="17.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/><circle cx="17.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/></svg>`,
+                iconBg: 'bg-amber-500',
+                headerBg: 'bg-amber-50 border-amber-200 text-amber-900',
+                badgeBg: 'bg-amber-500 text-white',
+                btnBg: 'bg-amber-500 hover:bg-amber-600'
+            },
+            donati: {
+                label: 'Donatı Kontrolü',
+                iconHTML: (sizeClass = 'w-5 h-5') => `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="16" x2="20" y2="16"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/></svg>`,
+                iconBg: 'bg-indigo-600',
+                headerBg: 'bg-indigo-50 border-indigo-200 text-indigo-900',
+                badgeBg: 'bg-indigo-600 text-white',
+                btnBg: 'bg-indigo-600 hover:bg-indigo-700'
+            },
+            vize: {
+                label: 'Vize Kontrolü',
+                iconHTML: (sizeClass = 'w-5 h-5') => `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>`,
+                iconBg: 'bg-emerald-600',
+                headerBg: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+                badgeBg: 'bg-emerald-600 text-white',
+                btnBg: 'bg-emerald-600 hover:bg-emerald-700'
+            }
+        };
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function generateUniqueId() {
+            if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+                return crypto.randomUUID();
+            }
+            return `task_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        }
+
+        function getTimestampValue(ts) {
+            if (!ts) return 0;
+            if (typeof ts === 'number') return ts;
+            if (typeof ts.toMillis === 'function') return ts.toMillis();
+            return 0;
+        }
+
+        function parseTimeToMinutes(timeStr) {
+            const raw = String(timeStr || '').trim();
+            if (!raw) return Number.MAX_SAFE_INTEGER;
+            const parts = raw.split(/[.:,\s]+/).filter(Boolean);
+            if (parts.length === 0) return Number.MAX_SAFE_INTEGER;
+            const hours = parseInt(parts[0], 10);
+            const minutes = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+            if (
+                Number.isNaN(hours) ||
+                Number.isNaN(minutes) ||
+                hours < 0 ||
+                hours > 23 ||
+                minutes < 0 ||
+                minutes > 59
+            ) {
+                return Number.MAX_SAFE_INTEGER;
+            }
+            return hours * 60 + minutes;
+        }
+
+        function toTurkishTitleCase(str) {
+            return String(str || '').replace(/(^|\s+)(\S)/g, (match, space, firstChar) => {
+                return space + firstChar.toLocaleUpperCase('tr-TR');
+            });
+        }
+
+        function formatMunicipality(value) {
+            const raw = String(value || '').trim().replace(/\s+/g, ' ');
+            if (!raw) return '';
+            const titled = raw
+                .toLocaleLowerCase('tr-TR')
+                .split(' ')
+                .filter(Boolean)
+                .map(word => word.charAt(0).toLocaleUpperCase('tr-TR') + word.slice(1))
+                .join(' ');
+            const lower = titled.toLocaleLowerCase('tr-TR');
+            if (lower.endsWith(' belediyesi')) return titled;
+            if (lower.endsWith(' belediye')) return titled + 'si';
+            return titled + ' Belediyesi';
+        }
+
+        function getTasksCollectionRef() {
+            return collection(db, 'daily_tasks');
+        }
+
+        function startApp() {
+            allTasks = loadLocalTasks();
+
+            const datePickerBtn = document.getElementById('datePickerBtn');
+            const datePickerLabel = document.getElementById('datePickerLabel');
+            const calendarModal = document.getElementById('calendarModal');
+            const calPrevMonth = document.getElementById('calPrevMonth');
+            const calNextMonth = document.getElementById('calNextMonth');
+            const calMonthYear = document.getElementById('calMonthYear');
+            const calDaysGrid = document.getElementById('calDaysGrid');
+
+            const supervisorModal = document.getElementById('supervisorModal');
+            const closeSupervisorModalBtn = document.getElementById('closeSupervisorModalBtn');
+            const customSupervisorInput = document.getElementById('customSupervisorInput');
+            const saveCustomSupervisorBtn = document.getElementById('saveCustomSupervisorBtn');
+
+            const statusToast = document.getElementById('statusToast');
+            const statusToastText = document.getElementById('statusToastText');
+            const closeToastBtn = document.getElementById('closeToastBtn');
+            const openSearchBtn = document.getElementById('openSearchBtn');
+            const searchPanel = document.getElementById('searchPanel');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const closeSearchBtn = document.getElementById('closeSearchBtn');
+            const historySection = document.getElementById('historySection');
+            const historyListEl = document.getElementById('historyList');
+            const historyEmptyStateEl = document.getElementById('historyEmptyState');
+            const historyResultCountEl = document.getElementById('historyResultCount');
+            let searchQuery = '';
+
+            const dailyTasksSection = document.getElementById('dailyTasksSection');
+            const taskListEl = document.getElementById('taskList');
+            const emptyStateEl = document.getElementById('emptyState');
+
+
+            const taskModal = document.getElementById('taskModal');
+            const modalIconWrap = document.getElementById('modalIconWrap');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDateSubtitle = document.getElementById('modalDateSubtitle');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const saveModalBtn = document.getElementById('saveModalBtn');
+
+            const taskForm = document.getElementById('taskForm');
+            const defaultFieldsWrap = document.getElementById('defaultFieldsWrap');
+            const vizeDateLabel = document.getElementById('vizeDateLabel');
+            const vizeSaat = document.getElementById('vizeSaat');
+            const vizeTimeSlot = document.getElementById('vizeTimeSlot');
+            const vizeTimeSlotsGrid = document.getElementById('vizeTimeSlotsGrid');
+            const vizeSelectedSlotInfo = document.getElementById('vizeSelectedSlotInfo');
+            const vizeIsinAdi = document.getElementById('vizeIsinAdi');
+            const vizeKonum = document.getElementById('vizeKonum');
+            const vizeAdi = document.getElementById('vizeAdi');
+            const vizeBelediye = document.getElementById('vizeBelediye');
+
+            const donatiFieldsWrap = document.getElementById('donatiFieldsWrap');
+            const donatiDateLabel = document.getElementById('donatiDateLabel');
+            const donatiIsinAdi = document.getElementById('donatiIsinAdi');
+            const donatiKonum = document.getElementById('donatiKonum');
+            const donatiYapiElemani = document.getElementById('donatiYapiElemani');
+
+            const betonFieldsWrap = document.getElementById('betonFieldsWrap');
+            const betonDateLabel = document.getElementById('betonDateLabel');
+            const betonSaat = document.getElementById('betonSaat');
+            const betonTimeSlot = document.getElementById('betonTimeSlot');
+            const betonTimeSlotsGrid = document.getElementById('betonTimeSlotsGrid');
+            const betonSelectedSlotInfo = document.getElementById('betonSelectedSlotInfo');
+            const betonIsinAdi = document.getElementById('betonIsinAdi');
+            const betonKonum = document.getElementById('betonKonum');
+            const betonYapiElemani = document.getElementById('betonYapiElemani');
+            const betonLaboratuvar = document.getElementById('betonLaboratuvar');
+
+            const autoCapitalizeInputs = [
+                betonIsinAdi, betonKonum, betonYapiElemani, betonLaboratuvar,
+                donatiIsinAdi, donatiKonum, donatiYapiElemani,
+                vizeIsinAdi, vizeKonum, vizeAdi, vizeBelediye
+            ];
+
+            autoCapitalizeInputs.forEach(inputEl => {
+                if (!inputEl) return;
+                inputEl.addEventListener('input', () => {
+                    const start = inputEl.selectionStart;
+                    const end = inputEl.selectionEnd;
+                    const formatted = toTurkishTitleCase(inputEl.value);
+                    if (inputEl.value !== formatted) {
+                        inputEl.value = formatted;
+                        if (typeof start === 'number' && typeof end === 'number') {
+                            inputEl.setSelectionRange(start, end);
+                        }
+                    }
+                });
+            });
+
+            function updateModalDateLabels() {
+                const formatted = formatDisplayDate(modalDate);
+                if (betonDateLabel) betonDateLabel.textContent = formatted;
+                if (donatiDateLabel) donatiDateLabel.textContent = formatted;
+                if (vizeDateLabel) vizeDateLabel.textContent = formatted;
+                if (modalDateSubtitle) modalDateSubtitle.textContent = formatted;
+            }
+
+            function openSupervisorModal(taskId) {
+                pendingSupervisorTaskId = taskId;
+                customSupervisorInput.value = '';
+                supervisorModal.classList.remove('hidden');
+            }
+
+            function closeSupervisorModal() {
+                supervisorModal.classList.add('hidden');
+                pendingSupervisorTaskId = null;
+                customSupervisorInput.value = '';
+            }
+
+            async function completeTaskWithSupervisor(taskId, supervisorName) {
+                const name = String(supervisorName || '').trim();
+                if (!taskId || !name) {
+                    showToast('Lütfen bir saha sorumlusu seçin veya yazın.', 'error');
+                    return;
+                }
+                const task = allTasks.find(t => String(t.id) === String(taskId));
+                if (!task) {
+                    closeSupervisorModal();
+                    return;
+                }
+                task.completed = true;
+                task.sahadaKimVar = name;
+                saveLocalTasks(allTasks);
+                closeSupervisorModal();
+                renderTasks();
+                showToast(`Saha Sorumlusu: ${name}`, 'success');
+                if (firebaseReady && db) {
+                    try {
+                        await updateDoc(doc(getTasksCollectionRef(), taskId), {
+                            completed: true,
+                            sahadaKimVar: name,
+                            updatedAt: serverTimestamp()
+                        });
+                    } catch (err) {
+                        console.error('Durum güncelleme hatası:', err);
+                    }
+                }
+            }
+
+            closeSupervisorModalBtn.addEventListener('click', closeSupervisorModal);
+            supervisorModal.addEventListener('click', (e) => {
+                if (e.target === supervisorModal) closeSupervisorModal();
+            });
+            supervisorModal.querySelectorAll('button[data-supervisor-choice]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const choice = btn.dataset.supervisorChoice || '';
+                    completeTaskWithSupervisor(pendingSupervisorTaskId, choice);
+                });
+            });
+            saveCustomSupervisorBtn.addEventListener('click', () => {
+                const customVal = customSupervisorInput.value.trim();
+                if (!customVal) {
+                    showToast('Lütfen bir isim yazın.', 'error');
+                    customSupervisorInput.focus();
+                    return;
+                }
+                completeTaskWithSupervisor(pendingSupervisorTaskId, customVal.toLocaleUpperCase('tr-TR'));
+            });
+            customSupervisorInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveCustomSupervisorBtn.click();
+                }
+            });
+
+            const BETON_TIME_SLOTS = [];
+            for (let hour = 9; hour <= 18; hour++) {
+                const label = `${String(hour).padStart(2, '0')}.00`;
+                BETON_TIME_SLOTS.push({ time: label, slot: `${label}-1`, num: 1 });
+                BETON_TIME_SLOTS.push({ time: label, slot: `${label}-2`, num: 2 });
+            }
+
+            function getOccupiedBetonSlots(dateStr, excludeTaskId = null) {
+                const occupied = new Set();
+                const legacyHours = [];
+                const betonTasksForDate = allTasks.filter(t =>
+                    t && t.category === 'beton' && t.date === dateStr && String(t.id) !== String(excludeTaskId)
+                );
+                betonTasksForDate.forEach(t => {
+                    const slotId = t.timeSlot || '';
+                    if (slotId && BETON_TIME_SLOTS.some(s => s.slot === slotId)) {
+                        occupied.add(slotId);
+                    } else {
+                        const rawTime = String(t.time || t.saat || '').trim();
+                        if (rawTime) legacyHours.push(rawTime);
+                    }
+                });
+                legacyHours.forEach(rawTime => {
+                    const normalizedMinutes = parseTimeToMinutes(rawTime);
+                    if (normalizedMinutes === Number.MAX_SAFE_INTEGER) return;
+                    const hourStr = `${String(Math.floor(normalizedMinutes / 60)).padStart(2, '0')}.00`;
+                    const freeSlot = BETON_TIME_SLOTS.filter(s => s.time === hourStr).find(s => !occupied.has(s.slot));
+                    if (freeSlot) occupied.add(freeSlot.slot);
+                });
+                return occupied;
+            }
+
+            function resolveTaskBetonSlot(task) {
+                if (!task) return { time: '', slot: '' };
+                if (task.timeSlot && BETON_TIME_SLOTS.some(s => s.slot === task.timeSlot)) {
+                    const found = BETON_TIME_SLOTS.find(s => s.slot === task.timeSlot);
+                    return { time: found.time, slot: found.slot };
+                }
+                const rawTime = String(task.time || task.saat || '').trim();
+                const mins = parseTimeToMinutes(rawTime);
+                if (mins !== Number.MAX_SAFE_INTEGER) {
+                    const hourStr = `${String(Math.floor(mins / 60)).padStart(2, '0')}.00`;
+                    const occupiedOthers = getOccupiedBetonSlots(modalDate, task.id);
+                    const matching = BETON_TIME_SLOTS.filter(s => s.time === hourStr);
+                    const free = matching.find(s => !occupiedOthers.has(s.slot)) || matching[0];
+                    if (free) return { time: free.time, slot: free.slot };
+                }
+                return { time: rawTime, slot: '' };
+            }
+
+            function renderBetonTimeSlots() {
+                const occupied = getOccupiedBetonSlots(modalDate, editingTaskId);
+                let selectedSlot = betonTimeSlot.value;
+                if (selectedSlot && occupied.has(selectedSlot)) {
+                    betonTimeSlot.value = '';
+                    betonSaat.value = '';
+                    selectedSlot = '';
+                }
+
+                betonTimeSlotsGrid.innerHTML = BETON_TIME_SLOTS.map(item => {
+                    const isBooked = occupied.has(item.slot);
+                    const isSelected = selectedSlot === item.slot && !isBooked;
+                    let cls = 'min-h-[34px] py-1.5 px-1 rounded-lg border text-center flex items-center justify-center transition ';
+                    if (isBooked) {
+                        cls += 'bg-red-500 border-red-600 text-white cursor-not-allowed opacity-95';
+                    } else if (isSelected) {
+                        cls += 'bg-amber-500 border-amber-600 text-white shadow-sm ring-2 ring-amber-300 cursor-pointer';
+                    } else {
+                        cls += 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-amber-50 hover:border-amber-300 active:scale-[0.97] cursor-pointer';
+                    }
+                    return `<button type="button" data-beton-time="${item.time}" data-beton-slot="${item.slot}" ${isBooked ? 'disabled aria-disabled="true"' : ''} class="${cls}"><span class="text-xs font-bold leading-none whitespace-nowrap">${item.time}</span></button>`;
+                }).join('');
+
+                if (selectedSlot) {
+                    const found = BETON_TIME_SLOTS.find(s => s.slot === selectedSlot);
+                    betonSelectedSlotInfo.textContent = found ? `Seçili saat: ${found.time}` : 'Lütfen boş bir saat kutucuğu seçin.';
+                    betonSelectedSlotInfo.className = 'mt-1.5 text-[11px] font-semibold text-amber-700';
+                } else {
+                    betonSelectedSlotInfo.textContent = 'Lütfen boş bir saat kutucuğu seçin.';
+                    betonSelectedSlotInfo.className = 'mt-1.5 text-[11px] font-medium text-slate-500';
+                }
+            }
+
+            betonTimeSlotsGrid.addEventListener('click', (e) => {
+                const slotBtn = e.target.closest('button[data-beton-slot]');
+                if (!slotBtn || slotBtn.disabled) return;
+                betonSaat.value = slotBtn.dataset.betonTime || '';
+                betonTimeSlot.value = slotBtn.dataset.betonSlot || '';
+                renderBetonTimeSlots();
+            });
+
+            const VIZE_TIME_SLOTS = [];
+            for (let hour = 9; hour <= 17; hour++) {
+                const label = `${String(hour).padStart(2, '0')}.00`;
+                VIZE_TIME_SLOTS.push({ time: label, slot: `${label}-1` });
+            }
+
+            function getOccupiedVizeSlots(dateStr, excludeTaskId = null) {
+                const occupied = new Set();
+                const legacyHours = [];
+                const vizeTasksForDate = allTasks.filter(t =>
+                    t && t.category === 'vize' && t.date === dateStr && String(t.id) !== String(excludeTaskId)
+                );
+                vizeTasksForDate.forEach(t => {
+                    const slotId = t.timeSlot || '';
+                    if (slotId && VIZE_TIME_SLOTS.some(s => s.slot === slotId)) {
+                        occupied.add(slotId);
+                    } else {
+                        const rawTime = String(t.saat || t.time || '').trim();
+                        if (rawTime) legacyHours.push(rawTime);
+                    }
+                });
+                legacyHours.forEach(rawTime => {
+                    const normalizedMinutes = parseTimeToMinutes(rawTime);
+                    if (normalizedMinutes === Number.MAX_SAFE_INTEGER) return;
+                    const hourStr = `${String(Math.floor(normalizedMinutes / 60)).padStart(2, '0')}.00`;
+                    const matchingSlot = VIZE_TIME_SLOTS.find(s => s.time === hourStr);
+                    if (matchingSlot) occupied.add(matchingSlot.slot);
+                });
+                return occupied;
+            }
+
+            function resolveTaskVizeSlot(task) {
+                if (!task) return { time: '', slot: '' };
+                if (task.timeSlot && VIZE_TIME_SLOTS.some(s => s.slot === task.timeSlot)) {
+                    const found = VIZE_TIME_SLOTS.find(s => s.slot === task.timeSlot);
+                    return { time: found.time, slot: found.slot };
+                }
+                const rawTime = String(task.saat || task.time || '').trim();
+                const mins = parseTimeToMinutes(rawTime);
+                if (mins !== Number.MAX_SAFE_INTEGER) {
+                    const hourStr = `${String(Math.floor(mins / 60)).padStart(2, '0')}.00`;
+                    const matching = VIZE_TIME_SLOTS.find(s => s.time === hourStr);
+                    if (matching) return { time: matching.time, slot: matching.slot };
+                }
+                return { time: rawTime, slot: '' };
+            }
+
+            function renderVizeTimeSlots() {
+                const occupied = getOccupiedVizeSlots(modalDate, editingTaskId);
+                let selectedSlot = vizeTimeSlot.value;
+                if (selectedSlot && occupied.has(selectedSlot)) {
+                    vizeTimeSlot.value = '';
+                    vizeSaat.value = '';
+                    selectedSlot = '';
+                }
+
+                vizeTimeSlotsGrid.innerHTML = VIZE_TIME_SLOTS.map(item => {
+                    const isBooked = occupied.has(item.slot);
+                    const isSelected = selectedSlot === item.slot && !isBooked;
+                    let cls = 'min-h-[34px] py-1.5 px-1 rounded-lg border text-center flex items-center justify-center transition ';
+                    if (isBooked) {
+                        cls += 'bg-red-500 border-red-600 text-white cursor-not-allowed opacity-95';
+                    } else if (isSelected) {
+                        cls += 'bg-emerald-600 border-emerald-700 text-white shadow-sm ring-2 ring-emerald-300 cursor-pointer';
+                    } else {
+                        cls += 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-emerald-50 hover:border-emerald-300 active:scale-[0.97] cursor-pointer';
+                    }
+                    return `<button type="button" data-vize-time="${item.time}" data-vize-slot="${item.slot}" ${isBooked ? 'disabled aria-disabled="true"' : ''} class="${cls}"><span class="text-xs font-bold leading-none whitespace-nowrap">${item.time}</span></button>`;
+                }).join('');
+
+                if (selectedSlot) {
+                    const found = VIZE_TIME_SLOTS.find(s => s.slot === selectedSlot);
+                    vizeSelectedSlotInfo.textContent = found ? `Seçili saat: ${found.time}` : 'Lütfen boş bir saat kutucuğu seçin.';
+                    vizeSelectedSlotInfo.className = 'mt-1.5 text-[11px] font-semibold text-emerald-700';
+                } else {
+                    vizeSelectedSlotInfo.textContent = 'Lütfen boş bir saat kutucuğu seçin.';
+                    vizeSelectedSlotInfo.className = 'mt-1.5 text-[11px] font-medium text-slate-500';
+                }
+            }
+
+            vizeTimeSlotsGrid.addEventListener('click', (e) => {
+                const slotBtn = e.target.closest('button[data-vize-slot]');
+                if (!slotBtn || slotBtn.disabled) return;
+                vizeSaat.value = slotBtn.dataset.vizeTime || '';
+                vizeTimeSlot.value = slotBtn.dataset.vizeSlot || '';
+                renderVizeTimeSlots();
+            });
+
+            datePickerLabel.textContent = formatDisplayDate(selectedDate);
+
+            function showToast(message, type = 'info') {
+                if (toastTimer) clearTimeout(toastTimer);
+                statusToastText.textContent = message;
+                statusToast.className = 'mb-4 px-4 py-3 rounded-xl text-sm font-medium border flex items-center justify-between gap-2 ';
+                if (type === 'error') statusToast.className += 'bg-rose-50 text-rose-800 border-rose-200';
+                else if (type === 'success') statusToast.className += 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                else statusToast.className += 'bg-indigo-50 text-indigo-800 border-indigo-200';
+                statusToast.classList.remove('hidden');
+                toastTimer = setTimeout(() => statusToast.classList.add('hidden'), 3500);
+            }
+
+            closeToastBtn.addEventListener('click', () => statusToast.classList.add('hidden'));
+
+            function renderCalendar() {
+                const activeDate = calendarMode === 'modal' ? modalDate : selectedDate;
+                calMonthYear.textContent = `${MONTH_NAMES_TR[calendarViewMonth]} ${calendarViewYear}`;
+                const firstDayOfMonth = new Date(calendarViewYear, calendarViewMonth, 1);
+                const startWeekday = (firstDayOfMonth.getDay() + 6) % 7;
+                const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+
+                let cellsHTML = '';
+                for (let i = 0; i < startWeekday; i++) cellsHTML += `<div class="h-10"></div>`;
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const cellISO = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const isSelected = cellISO === activeDate;
+                    const isToday = cellISO === todayISO;
+                    let btnClass = 'h-10 w-10 mx-auto rounded-full text-sm font-semibold flex items-center justify-center transition active:scale-90 cursor-pointer ';
+                    if (isSelected) btnClass += 'bg-indigo-600 text-white shadow-sm';
+                    else if (isToday) btnClass += 'bg-indigo-50 text-indigo-700 border border-indigo-300 font-bold hover:bg-indigo-100';
+                    else btnClass += 'text-slate-700 hover:bg-slate-100';
+                    cellsHTML += `<button type="button" data-cal-date="${cellISO}" class="${btnClass}">${day}</button>`;
+                }
+                calDaysGrid.innerHTML = cellsHTML;
+            }
+
+            function openCalendarModal(mode = 'main') {
+                calendarMode = mode;
+                const activeDate = mode === 'modal' ? modalDate : selectedDate;
+                const [y, m] = activeDate.split('-').map(Number);
+                calendarViewYear = y;
+                calendarViewMonth = m - 1;
+                renderCalendar();
+                calendarModal.classList.remove('hidden');
+            }
+
+            function closeCalendarModal() {
+                calendarModal.classList.add('hidden');
+            }
+
+            datePickerBtn.addEventListener('click', () => openCalendarModal('main'));
+            document.querySelectorAll('button[data-open-modal-date]').forEach(btn => {
+                btn.addEventListener('click', () => openCalendarModal('modal'));
+            });
+            calendarModal.addEventListener('click', (e) => { if (e.target === calendarModal) closeCalendarModal(); });
+            calPrevMonth.addEventListener('click', () => {
+                calendarViewMonth -= 1;
+                if (calendarViewMonth < 0) { calendarViewMonth = 11; calendarViewYear -= 1; }
+                renderCalendar();
+            });
+            calNextMonth.addEventListener('click', () => {
+                calendarViewMonth += 1;
+                if (calendarViewMonth > 11) { calendarViewMonth = 0; calendarViewYear += 1; }
+                renderCalendar();
+            });
+            calDaysGrid.addEventListener('click', (e) => {
+                const dayBtn = e.target.closest('button[data-cal-date]');
+                if (!dayBtn) return;
+                const pickedDate = dayBtn.dataset.calDate;
+                if (calendarMode === 'modal') {
+                    modalDate = pickedDate;
+                    updateModalDateLabels();
+                    if (activeCategory === 'beton') {
+                        renderBetonTimeSlots();
+                    } else if (activeCategory === 'vize') {
+                        renderVizeTimeSlots();
+                    }
+                    closeCalendarModal();
+                } else {
+                    selectedDate = pickedDate;
+                    expandedTaskId = null;
+                    datePickerLabel.textContent = formatDisplayDate(selectedDate);
+                    closeCalendarModal();
+                    renderTasks();
+                }
+            });
+
+            function renderCardActions(task, isDone, isExpanded) {
+                return `
+                    <div class="${isExpanded ? 'flex' : 'hidden'} items-center justify-end gap-1.5 mt-2 pt-2 border-t ${isDone ? 'border-emerald-400/70' : 'border-slate-100'} transition-all duration-200">
+                        <button type="button" data-action="duplicate" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span>Yeni Randevu</span>
+                        </button>
+                        <button type="button" data-action="edit" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span>Düzenle</span>
+                        </button>
+                        <button type="button" data-action="delete" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                            <span>Sil</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            function renderTasks() {
+                allTasks = deduplicateTasks(allTasks);
+                const tasksForDate = allTasks
+                    .filter(task => task.date === selectedDate)
+                    .sort((a, b) => getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt));
+
+                if (tasksForDate.length === 0) {
+                    taskListEl.innerHTML = '';
+                    emptyStateEl.classList.remove('hidden');
+                    return;
+                }
+
+                emptyStateEl.classList.add('hidden');
+                const grouped = { beton: [], donati: [], vize: [] };
+                tasksForDate.forEach(task => {
+                    const catKey = CATEGORIES[task.category] ? task.category : 'beton';
+                    grouped[catKey].push(task);
+                });
+
+                grouped.beton.sort((a, b) => {
+                    const doneDiff = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
+                    if (doneDiff !== 0) return doneDiff;
+                    const timeDiff = parseTimeToMinutes(a.time || a.saat) - parseTimeToMinutes(b.time || b.saat);
+                    return timeDiff !== 0 ? timeDiff : getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+
+                grouped.donati.sort((a, b) => {
+                    const doneDiff = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
+                    if (doneDiff !== 0) return doneDiff;
+                    return getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+
+                grouped.vize.sort((a, b) => {
+                    const doneDiff = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
+                    if (doneDiff !== 0) return doneDiff;
+                    const timeDiff = parseTimeToMinutes(a.saat || a.time) - parseTimeToMinutes(b.saat || b.time);
+                    return timeDiff !== 0 ? timeDiff : getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+
+                const html = CATEGORY_ORDER.map(catKey => {
+                    const items = grouped[catKey];
+                    if (!items || items.length === 0) return '';
+                    const cfg = CATEGORIES[catKey];
+
+                    const itemsHTML = items.map(task => {
+                        const isDone = Boolean(task.completed);
+                        const isExpanded = String(expandedTaskId) === String(task.id);
+                        const isinAdi = task.isinAdi || task.title || '';
+
+                        let saat = '';
+                        let detailRows = [];
+                        let borderHover = 'border-emerald-200/80 hover:border-emerald-300';
+                        let checkHover = 'hover:border-emerald-500';
+                        let timeBadgeNormal = 'bg-emerald-100 text-emerald-800';
+
+                        if (catKey === 'beton') {
+                            saat = task.time || task.saat || '';
+                            borderHover = 'border-amber-200/80 hover:border-amber-300';
+                            checkHover = 'hover:border-amber-500';
+                            timeBadgeNormal = 'bg-amber-100 text-amber-800';
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Laboratuvar', value: task.laboratuvar || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else if (catKey === 'donati') {
+                            borderHover = 'border-indigo-200/80 hover:border-indigo-300';
+                            checkHover = 'hover:border-indigo-500';
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else {
+                            saat = task.saat || task.time || '';
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Vize Adı', value: task.vizeAdi || '' },
+                                { label: 'Belediye', value: formatMunicipality(task.belediye || '') },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        }
+
+                        return `
+                            <article data-action="expand" data-id="${escapeHTML(task.id)}" class="rounded-xl border ${isDone ? 'bg-emerald-200 border-emerald-500' : `bg-white ${borderHover}`} px-3 py-2.5 shadow-sm transition-colors duration-200 cursor-pointer">
+                                <div class="flex items-start gap-2">
+                                    <button type="button" data-action="toggle" data-id="${escapeHTML(task.id)}" aria-label="${isDone ? 'Tamamlanmadı olarak işaretle' : 'Tamamlandı olarak işaretle'}" class="min-w-[44px] min-h-[44px] -ml-2 -mt-2 rounded-lg flex items-center justify-center shrink-0 active:scale-95 transition cursor-pointer">
+                                        <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center transition ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : `border-slate-300 text-transparent bg-white ${checkHover}`}">
+                                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                        </span>
+                                    </button>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            ${saat ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${isDone ? 'bg-emerald-300/80 text-emerald-950' : timeBadgeNormal} text-[11px] font-bold leading-none transition-colors"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHTML(saat)}</span>` : ''}
+                                            <h4 class="text-sm font-bold break-words leading-snug ${isDone ? 'text-emerald-950' : 'text-slate-900'}">${escapeHTML(isinAdi)}</h4>
+                                        </div>
+                                        ${detailRows.length > 0 ? `
+                                            <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1">
+                                                ${detailRows.map(row => `
+                                                    <div class="px-2 py-1 rounded-md border text-[11px] leading-tight transition-colors ${isDone ? 'bg-emerald-100/90 border-emerald-300' : 'bg-slate-50 border-slate-100'}">
+                                                        <span class="font-semibold ${isDone ? 'text-emerald-900' : 'text-slate-500'}">${escapeHTML(row.label)}:</span>
+                                                        <span class="font-medium break-words ml-0.5 ${isDone ? 'text-emerald-950' : 'text-slate-800'}">${escapeHTML(row.value)}</span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                                ${renderCardActions(task, isDone, isExpanded)}
+                            </article>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${cfg.headerBg}">
+                                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                                    ${cfg.iconHTML('w-5 h-5')}
+                                    <span>${escapeHTML(cfg.label)}</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${cfg.badgeBg}">${items.length}</span>
+                            </div>
+                            <div class="space-y-2">${itemsHTML}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                taskListEl.innerHTML = html;
+            }
+
+            function renderHistoryResults() {
+                const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
+                if (!q) {
+                    dailyTasksSection.classList.remove('hidden');
+                    historySection.classList.add('hidden');
+                    historyListEl.innerHTML = '';
+                    historyEmptyStateEl.classList.add('hidden');
+                    historyResultCountEl.textContent = '0 kayıt';
+                    return;
+                }
+
+                dailyTasksSection.classList.add('hidden');
+                historySection.classList.remove('hidden');
+                const matched = deduplicateTasks(allTasks).filter(task => {
+                    const name = String(task.isinAdi || task.title || '').toLocaleLowerCase('tr-TR');
+                    return name.includes(q);
+                });
+
+                historyResultCountEl.textContent = `${matched.length} kayıt`;
+
+                if (matched.length === 0) {
+                    historyListEl.innerHTML = '';
+                    historyEmptyStateEl.classList.remove('hidden');
+                    return;
+                }
+
+                historyEmptyStateEl.classList.add('hidden');
+                const grouped = { beton: [], donati: [], vize: [] };
+                matched.forEach(task => {
+                    const catKey = CATEGORIES[task.category] ? task.category : 'beton';
+                    grouped[catKey].push(task);
+                });
+
+                // Eskiden yeniye sıralama (tarih artan, ardından saat artan)
+                CATEGORY_ORDER.forEach(catKey => {
+                    grouped[catKey].sort((a, b) => {
+                        const dateA = String(a.date || '');
+                        const dateB = String(b.date || '');
+                        if (dateA !== dateB) return dateA.localeCompare(dateB);
+                        const timeA = parseTimeToMinutes(a.time || a.saat);
+                        const timeB = parseTimeToMinutes(b.time || b.saat);
+                        if (timeA !== timeB) return timeA - timeB;
+                        return getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                    });
+                });
+
+                const html = CATEGORY_ORDER.map(catKey => {
+                    const items = grouped[catKey];
+                    if (!items || items.length === 0) return '';
+                    const cfg = CATEGORIES[catKey];
+
+                    const itemsHTML = items.map(task => {
+                        const isDone = Boolean(task.completed);
+                        const isinAdi = task.isinAdi || task.title || '';
+                        const saat = task.time || task.saat || '';
+                        const dateText = formatDisplayDate(task.date || '');
+
+                        let detailRows = [];
+                        if (catKey === 'beton') {
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Laboratuvar', value: task.laboratuvar || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else if (catKey === 'donati') {
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else {
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Vize Adı', value: task.vizeAdi || '' },
+                                { label: 'Belediye', value: formatMunicipality(task.belediye || '') },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        }
+
+                        return `
+                            <article data-history-date="${escapeHTML(task.date || '')}" class="rounded-xl border ${isDone ? 'bg-emerald-200 border-emerald-500' : 'bg-white border-slate-200 hover:border-slate-300'} px-3 py-2.5 shadow-sm transition cursor-pointer" title="Tarihe git">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-md ${isDone ? 'bg-emerald-700 text-white' : 'bg-slate-800 text-white'} text-[11px] font-bold leading-none">${escapeHTML(dateText)}</span>
+                                    ${saat ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md ${isDone ? 'bg-emerald-300/80 text-emerald-950' : 'bg-slate-100 text-slate-700'} text-[11px] font-bold leading-none">${escapeHTML(saat)}</span>` : ''}
+                                    <h4 class="text-sm font-bold ${isDone ? 'text-emerald-950' : 'text-slate-900'} break-words leading-snug">${escapeHTML(isinAdi)}</h4>
+                                </div>
+                                ${detailRows.length > 0 ? `
+                                    <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1">
+                                        ${detailRows.map(row => `
+                                            <div class="px-2 py-1 rounded-md border ${isDone ? 'bg-emerald-100/90 border-emerald-300' : 'bg-slate-50 border-slate-100'} text-[11px] leading-tight">
+                                                <span class="font-semibold ${isDone ? 'text-emerald-900' : 'text-slate-500'}">${escapeHTML(row.label)}:</span>
+                                                <span class="font-medium ${isDone ? 'text-emerald-950' : 'text-slate-800'} break-words ml-0.5">${escapeHTML(row.value)}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                                <div class="flex items-center justify-end mt-2 pt-2 border-t ${isDone ? 'border-emerald-400/70' : 'border-slate-100'}">
+                                    <button type="button" data-history-duplicate="${escapeHTML(task.id)}" class="min-h-[36px] px-2.5 py-1 rounded-xl text-[11px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                        <span>Yeni Randevu</span>
+                                    </button>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${cfg.headerBg}">
+                                <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
+                                    ${cfg.iconHTML('w-5 h-5')}
+                                    <span>${escapeHTML(cfg.label)}</span>
+                                </div>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${cfg.badgeBg}">${items.length}</span>
+                            </div>
+                            <div class="space-y-2">${itemsHTML}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                historyListEl.innerHTML = html;
+            }
+
+            const openPrintBtn = document.getElementById('openPrintBtn');
+            const printDateLabel = document.getElementById('printDateLabel');
+            const printBody = document.getElementById('printBody');
+
+            function buildPrintContentForDate(dateISO) {
+                printDateLabel.textContent = formatDisplayDate(dateISO);
+                const tasksForDate = deduplicateTasks(allTasks).filter(t => t.date === dateISO);
+
+                const grouped = { beton: [], donati: [], vize: [] };
+                tasksForDate.forEach(t => {
+                    const catKey = CATEGORIES[t.category] ? t.category : 'beton';
+                    grouped[catKey].push(t);
+                });
+
+                grouped.beton.sort((a, b) => {
+                    const td = parseTimeToMinutes(a.time || a.saat) - parseTimeToMinutes(b.time || b.saat);
+                    return td !== 0 ? td : getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+                grouped.donati.sort((a, b) => getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt));
+                grouped.vize.sort((a, b) => {
+                    const td = parseTimeToMinutes(a.saat || a.time) - parseTimeToMinutes(b.saat || b.time);
+                    return td !== 0 ? td : getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+
+                const sections = [
+                    { key: 'beton', title: '1. BETON LİSTESİ' },
+                    { key: 'donati', title: '2. DONATI KONTROLÜ' },
+                    { key: 'vize', title: '3. VİZE KONTROLÜ' }
+                ];
+
+                printBody.innerHTML = sections.map(sec => {
+                    const items = grouped[sec.key];
+                    if (!items || items.length === 0) {
+                        return `<div class="print-section"><div class="print-section-title">${sec.title}</div><div class="print-empty">Kayıt yok.</div></div>`;
+                    }
+                    const rowsHTML = items.map(task => {
+                        const isinAdi = String(task.isinAdi || task.title || '').trim();
+                        const saat = String(task.time || task.saat || '').trim();
+                        const saha = String(task.sahadaKimVar || '').trim();
+                        const parts = [];
+
+                        if (sec.key === 'beton') {
+                            const mainPart = saat ? `${saat} - ${isinAdi}` : isinAdi;
+                            if (mainPart) parts.push(mainPart);
+                            const yapi = String(task.yapiElemani || '').trim();
+                            if (yapi) parts.push(yapi);
+                            if (saha) parts.push(saha);
+                        } else if (sec.key === 'donati') {
+                            if (isinAdi) parts.push(isinAdi);
+                            const yapi = String(task.yapiElemani || '').trim();
+                            if (yapi) parts.push(yapi);
+                            if (saha) parts.push(saha);
+                        } else {
+                            const mainPart = saat ? `${saat} - ${isinAdi}` : isinAdi;
+                            if (mainPart) parts.push(mainPart);
+                            const vizeAdi = String(task.vizeAdi || '').trim();
+                            if (vizeAdi) parts.push(vizeAdi);
+                            if (saha) parts.push(saha);
+                        }
+                        return `<div class="print-row">${escapeHTML(parts.join(' → '))}</div>`;
+                    }).join('');
+                    return `<div class="print-section"><div class="print-section-title">${sec.title}</div>${rowsHTML}</div>`;
+                }).join('');
+
+                // Auto-fit font size if content overflows 12x15cm frame
+                printBody.style.fontSize = '';
+                const rows = printBody.querySelectorAll('.print-row');
+                let fontSize = 7.8;
+                rows.forEach(r => r.style.fontSize = fontSize + 'pt');
+                while (printBody.scrollHeight > printBody.clientHeight && fontSize > 5.0) {
+                    fontSize -= 0.3;
+                    rows.forEach(r => r.style.fontSize = fontSize + 'pt');
+                }
+            }
+
+            if (openPrintBtn) {
+                openPrintBtn.addEventListener('click', () => {
+                    buildPrintContentForDate(selectedDate);
+                    window.print();
+                });
+            }
+
+            openSearchBtn.addEventListener('click', () => {
+                searchPanel.classList.remove('hidden');
+                searchInput.focus();
+                renderHistoryResults();
+            });
+
+            closeSearchBtn.addEventListener('click', () => {
+                searchPanel.classList.add('hidden');
+                searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderHistoryResults();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                searchInput.focus();
+                renderHistoryResults();
+            });
+
+            searchInput.addEventListener('input', () => {
+                const start = searchInput.selectionStart;
+                const end = searchInput.selectionEnd;
+                const formatted = toTurkishTitleCase(searchInput.value);
+                if (searchInput.value !== formatted) {
+                    searchInput.value = formatted;
+                    if (typeof start === 'number' && typeof end === 'number') {
+                        searchInput.setSelectionRange(start, end);
+                    }
+                }
+                searchQuery = searchInput.value;
+                clearSearchBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+                renderHistoryResults();
+            });
+
+            historyListEl.addEventListener('click', (e) => {
+                const dupBtn = e.target.closest('button[data-history-duplicate]');
+                if (dupBtn) {
+                    e.stopPropagation();
+                    const id = dupBtn.dataset.historyDuplicate;
+                    const task = allTasks.find(t => String(t.id) === String(id));
+                    if (task) {
+                        openTaskModal({ mode: 'duplicate', category: task.category || 'beton', task });
+                    }
+                    return;
+                }
+                const card = e.target.closest('article[data-history-date]');
+                if (!card || !card.dataset.historyDate) return;
+                selectedDate = card.dataset.historyDate;
+                expandedTaskId = null;
+                datePickerLabel.textContent = formatDisplayDate(selectedDate);
+                renderTasks();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            function resetSaveButton() {
+                isSaving = false;
+                saveModalBtn.disabled = false;
+                saveModalBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                saveModalBtn.textContent = 'Kaydet';
+            }
+
+            function openTaskModal({ mode = 'add', category = 'beton', task = null }) {
+                activeCategory = CATEGORIES[category] ? category : 'beton';
+                editingTaskId = mode === 'edit' && task ? task.id : null;
+                modalDate = ((mode === 'edit' || mode === 'duplicate') && task && task.date) ? task.date : selectedDate;
+                resetSaveButton();
+
+                const cfg = CATEGORIES[activeCategory];
+                modalIconWrap.className = `w-9 h-9 rounded-xl ${cfg.iconBg} text-white flex items-center justify-center shrink-0`;
+                modalIconWrap.innerHTML = cfg.iconHTML('w-5 h-5');
+                if (mode === 'edit') {
+                    modalTitle.textContent = `${cfg.label} - Düzenle`;
+                } else if (mode === 'duplicate') {
+                    modalTitle.textContent = `${cfg.label} - Yeni Randevu`;
+                } else {
+                    modalTitle.textContent = cfg.label;
+                }
+                updateModalDateLabels();
+                saveModalBtn.className = `min-h-[44px] px-5 py-2 rounded-xl ${cfg.btnBg} text-white text-sm font-semibold active:scale-[0.98] transition cursor-pointer`;
+
+                if (activeCategory === 'beton') {
+                    defaultFieldsWrap.classList.add('hidden');
+                    donatiFieldsWrap.classList.add('hidden');
+                    betonFieldsWrap.classList.remove('hidden');
+                    const resolved = (mode === 'edit' && task) ? resolveTaskBetonSlot(task) : { time: '', slot: '' };
+                    betonSaat.value = resolved.time;
+                    betonTimeSlot.value = resolved.slot;
+                    renderBetonTimeSlots();
+                    betonIsinAdi.value = task?.isinAdi || task?.title || '';
+                    betonKonum.value = task?.konum || '';
+                    betonYapiElemani.value = task?.yapiElemani || '';
+                    betonLaboratuvar.value = task?.laboratuvar || '';
+                } else if (activeCategory === 'donati') {
+                    defaultFieldsWrap.classList.add('hidden');
+                    betonFieldsWrap.classList.add('hidden');
+                    donatiFieldsWrap.classList.remove('hidden');
+                    donatiIsinAdi.value = task?.isinAdi || task?.title || '';
+                    donatiKonum.value = task?.konum || '';
+                    donatiYapiElemani.value = task?.yapiElemani || '';
+                } else {
+                    betonFieldsWrap.classList.add('hidden');
+                    donatiFieldsWrap.classList.add('hidden');
+                    defaultFieldsWrap.classList.remove('hidden');
+                    const resolvedVize = (mode === 'edit' && task) ? resolveTaskVizeSlot(task) : { time: '', slot: '' };
+                    vizeSaat.value = resolvedVize.time;
+                    vizeTimeSlot.value = resolvedVize.slot;
+                    renderVizeTimeSlots();
+                    vizeIsinAdi.value = task?.isinAdi || task?.title || '';
+                    vizeKonum.value = task?.konum || '';
+                    vizeAdi.value = task?.vizeAdi || '';
+                    vizeBelediye.value = task?.belediye || '';
+                }
+                taskModal.classList.remove('hidden');
+            }
+
+            function closeTaskModal() {
+                taskModal.classList.add('hidden');
+                editingTaskId = null;
+                taskForm.reset();
+                resetSaveButton();
+            }
+
+            closeModalBtn.addEventListener('click', closeTaskModal);
+            cancelModalBtn.addEventListener('click', closeTaskModal);
+            taskModal.addEventListener('click', (e) => { if (e.target === taskModal) closeTaskModal(); });
+
+            document.querySelectorAll('button[data-open-category]').forEach(btn => {
+                btn.addEventListener('click', () => openTaskModal({ mode: 'add', category: btn.dataset.openCategory }));
+            });
+
+            function subscribeToAllTasks() {
+                if (!firebaseReady || !db) {
+                    renderTasks();
+                    return;
+                }
+                if (typeof unsubscribeTasks === 'function') {
+                    unsubscribeTasks();
+                    unsubscribeTasks = null;
+                }
+                const q = query(getTasksCollectionRef());
+                unsubscribeTasks = onSnapshot(
+                    q,
+                    (snapshot) => {
+                        const mergedMap = new Map();
+                        snapshot.docs.forEach(d => mergedMap.set(d.id, { id: d.id, ...d.data() }));
+                        allTasks = Array.from(mergedMap.values());
+                        saveLocalTasks(allTasks);
+                        renderTasks();
+                        renderHistoryResults();
+                    },
+                    (error) => {
+                        console.error('Firestore okuma hatası:', error);
+                        showToast('Bulut bağlantısı kurulamadı, yerel kayıtlar gösteriliyor.', 'error');
+                    }
+                );
+            }
+
+            async function handleSaveSubmit(e) {
+                if (e) e.preventDefault();
+                if (isSaving) return;
+
+                const targetDate = modalDate || selectedDate;
+                const isBeton = activeCategory === 'beton';
+                const isDonati = activeCategory === 'donati';
+                let payload = {};
+
+                if (isBeton) {
+                    const saat = betonSaat.value.trim();
+                    const timeSlot = betonTimeSlot.value.trim();
+                    const isinAdi = toTurkishTitleCase(betonIsinAdi.value.trim());
+                    if (!saat || !timeSlot || !isinAdi) {
+                        showToast('Lütfen bir saat kutucuğu seçin ve İşin Adı alanını doldurun.', 'error');
+                        return;
+                    }
+                    if (getOccupiedBetonSlots(targetDate, editingTaskId).has(timeSlot)) {
+                        renderBetonTimeSlots();
+                        showToast('Seçtiğiniz saat slotu bu tarihte dolu. Lütfen boş bir saat seçin.', 'error');
+                        return;
+                    }
+                    payload = {
+                        saat, time: saat, timeSlot, isinAdi,
+                        konum: toTurkishTitleCase(betonKonum.value.trim()),
+                        yapiElemani: toTurkishTitleCase(betonYapiElemani.value.trim()),
+                        laboratuvar: toTurkishTitleCase(betonLaboratuvar.value.trim())
+                    };
+                } else if (isDonati) {
+                    const isinAdi = toTurkishTitleCase(donatiIsinAdi.value.trim());
+                    if (!isinAdi) {
+                        showToast('Lütfen İşin Adı alanını doldurun.', 'error');
+                        return;
+                    }
+                    payload = {
+                        isinAdi,
+                        konum: toTurkishTitleCase(donatiKonum.value.trim()),
+                        yapiElemani: toTurkishTitleCase(donatiYapiElemani.value.trim())
+                    };
+                } else {
+                    const saat = vizeSaat.value.trim();
+                    const timeSlot = vizeTimeSlot.value.trim();
+                    const isinAdi = toTurkishTitleCase(vizeIsinAdi.value.trim());
+                    if (!saat || !timeSlot || !isinAdi) {
+                        showToast('Lütfen bir saat kutucuğu seçin ve İşin Adı alanını doldurun.', 'error');
+                        return;
+                    }
+                    if (getOccupiedVizeSlots(targetDate, editingTaskId).has(timeSlot)) {
+                        renderVizeTimeSlots();
+                        showToast('Seçtiğiniz saat slotu bu tarihte dolu. Lütfen boş bir saat seçin.', 'error');
+                        return;
+                    }
+                    payload = {
+                        saat, time: saat, timeSlot, isinAdi,
+                        konum: toTurkishTitleCase(vizeKonum.value.trim()),
+                        vizeAdi: toTurkishTitleCase(vizeAdi.value.trim()),
+                        belediye: formatMunicipality(toTurkishTitleCase(vizeBelediye.value.trim()))
+                    };
+                }
+
+                isSaving = true;
+                saveModalBtn.disabled = true;
+                saveModalBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                saveModalBtn.textContent = 'Kaydediliyor...';
+
+                try {
+                    const nowMs = Date.now();
+                    if (editingTaskId) {
+                        const targetId = editingTaskId;
+                        const updatedMap = new Map(allTasks.map(t => [String(t.id), t]));
+                        const existing = updatedMap.get(String(targetId)) || { id: targetId, date: targetDate, category: activeCategory };
+                        const dateChanged = existing.date !== targetDate;
+                        updatedMap.set(String(targetId), { ...existing, date: targetDate, ...payload, updatedAt: nowMs });
+                        allTasks = Array.from(updatedMap.values());
+                        saveLocalTasks(allTasks);
+                        renderTasks();
+
+                        if (firebaseReady && db) {
+                            await updateDoc(doc(getTasksCollectionRef(), targetId), { date: targetDate, ...payload, updatedAt: serverTimestamp() });
+                        }
+                        closeTaskModal();
+                        showToast(dateChanged ? `İş ${formatDisplayDate(targetDate)} tarihine taşındı.` : 'İş güncellendi.', 'success');
+                    } else {
+                        const newId = (firebaseReady && db) ? doc(getTasksCollectionRef()).id : generateUniqueId();
+                        const newTaskObj = {
+                            id: newId, date: targetDate, category: activeCategory, ...payload,
+                            sahadaKimVar: '',
+                            completed: false, createdAt: nowMs, updatedAt: nowMs
+                        };
+                        const map = new Map(allTasks.map(t => [String(t.id), t]));
+                        map.set(String(newId), newTaskObj);
+                        allTasks = Array.from(map.values());
+                        saveLocalTasks(allTasks);
+                        renderTasks();
+
+                        if (firebaseReady && db) {
+                            await setDoc(doc(getTasksCollectionRef(), newId), {
+                                date: targetDate, category: activeCategory, ...payload,
+                                sahadaKimVar: '',
+                                completed: false, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+                            });
+                        }
+                        closeTaskModal();
+                        showToast(targetDate !== selectedDate ? `${formatDisplayDate(targetDate)} tarihine eklendi.` : `${CATEGORIES[activeCategory].label} içine eklendi.`, 'success');
+                    }
+                } catch (err) {
+                    console.error('Kayıt hatası:', err);
+                    closeTaskModal();
+                    showToast('Kayıt yerel olarak eklendi.', 'info');
+                } finally {
+                    resetSaveButton();
+                }
+            }
+
+            taskForm.addEventListener('submit', handleSaveSubmit);
+
+            taskListEl.addEventListener('click', async (e) => {
+                const actionBtn = e.target.closest('button[data-action]');
+                if (actionBtn) {
+                    e.stopPropagation();
+                    const action = actionBtn.dataset.action;
+                    const id = actionBtn.dataset.id;
+                    const task = allTasks.find(t => String(t.id) === String(id));
+                    if (!task) return;
+
+                    if (action === 'toggle') {
+                        const isCurrentlyDone = Boolean(task.completed);
+                        if (!isCurrentlyDone) {
+                            openSupervisorModal(id);
+                        } else {
+                            task.completed = false;
+                            task.sahadaKimVar = '';
+                            saveLocalTasks(allTasks);
+                            renderTasks();
+                            if (firebaseReady && db) {
+                                try {
+                                    await updateDoc(doc(getTasksCollectionRef(), id), {
+                                        completed: false,
+                                        sahadaKimVar: '',
+                                        updatedAt: serverTimestamp()
+                                    });
+                                } catch (err) {
+                                    console.error('Durum güncelleme hatası:', err);
+                                }
+                            }
+                        }
+                    } else if (action === 'duplicate') {
+                        openTaskModal({ mode: 'duplicate', category: task.category || 'beton', task });
+                    } else if (action === 'edit') {
+                        openTaskModal({ mode: 'edit', category: task.category || 'beton', task });
+                    } else if (action === 'delete') {
+                        if (String(expandedTaskId) === String(id)) expandedTaskId = null;
+                        allTasks = allTasks.filter(t => String(t.id) !== String(id));
+                        saveLocalTasks(allTasks);
+                        renderTasks();
+                        showToast('İş silindi.', 'info');
+                        if (firebaseReady && db) {
+                            try {
+                                await deleteDoc(doc(getTasksCollectionRef(), id));
+                            } catch (err) {
+                                console.error('Silme hatası:', err);
+                            }
+                        }
+                    }
+                    return;
+                }
+
+                const card = e.target.closest('article[data-action="expand"]');
+                if (!card) return;
+                const cardId = card.dataset.id;
+                expandedTaskId = String(expandedTaskId) === String(cardId) ? null : cardId;
+                renderTasks();
+            });
+
+            function initFirebase() {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    firebaseReady = true;
+                    subscribeToAllTasks();
+                } catch (err) {
+                    console.error('Firebase başlatma hatası:', err);
+                }
+            }
+
+
+            // --- TEK GİRİŞ SİSTEMİ (ÇOKLU KULLANICI UYUMLU, HER HAFTA PAZAR OTOMATİK ÇIKIŞ) ---
+            const AUTH_STORAGE_KEY = 'narin_santiye_auth_session_v1';
+            const AUTH_USERNAME = 'narinyapidenetim';
+            const AUTH_PASSWORD = 'narin20narin';
+
+            function getLastSundayStartMs(refMs = Date.now()) {
+                const d = new Date(refMs);
+                const dayOfWeek = d.getDay(); // 0 = Pazar
+                const sundayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dayOfWeek, 0, 0, 0, 0);
+                return sundayStart.getTime();
+            }
+
+            function isSessionExpiredBySunday(session) {
+                if (!session || !session.authenticated) return true;
+                const loginAt = typeof session.loginAt === 'number' ? session.loginAt : session.lastActivity;
+                if (typeof loginAt !== 'number') return true;
+                const lastSundayStart = getLastSundayStartMs(Date.now());
+                return loginAt < lastSundayStart;
+            }
+
+            const loginOverlay = document.getElementById('loginOverlay');
+            const loginCard = document.getElementById('loginCard');
+            const legoLoadingScreen = document.getElementById('legoLoadingScreen');
+            const legoProgressBar = document.getElementById('legoProgressBar');
+            const loginForm = document.getElementById('loginForm');
+            let loginTransitionTimer = null;
+            const loginUsername = document.getElementById('loginUsername');
+            const loginPassword = document.getElementById('loginPassword');
+            const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+            const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+            const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+            const loginErrorMsg = document.getElementById('loginErrorMsg');
+
+            function readAuthSession() {
+                try {
+                    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed.lastActivity !== 'number') return null;
+                    return parsed;
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            function writeAuthSession(sessionObj) {
+                try {
+                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionObj));
+                } catch (err) {
+                    console.warn('Oturum bilgisi kaydedilemedi:', err);
+                }
+            }
+
+            function clearAuthSession() {
+                try {
+                    localStorage.removeItem(AUTH_STORAGE_KEY);
+                } catch (err) {
+                    console.warn('Oturum bilgisi silinemedi:', err);
+                }
+            }
+
+            function showLoginOverlay(message = '') {
+                if (loginTransitionTimer) {
+                    clearTimeout(loginTransitionTimer);
+                    loginTransitionTimer = null;
+                }
+                legoLoadingScreen.classList.add('hidden');
+                loginCard.classList.remove('hidden');
+                document.body.classList.add('auth-locked');
+                loginOverlay.classList.remove('hidden');
+                if (message) {
+                    loginErrorMsg.textContent = message;
+                    loginErrorMsg.classList.remove('hidden');
+                } else {
+                    loginErrorMsg.textContent = '';
+                    loginErrorMsg.classList.add('hidden');
+                }
+                loginPassword.type = 'password';
+                togglePasswordBtn.setAttribute('aria-pressed', 'false');
+                togglePasswordBtn.setAttribute('aria-label', 'Şifreyi göster');
+                eyeOpenIcon.classList.remove('hidden');
+                eyeClosedIcon.classList.add('hidden');
+                loginPassword.value = '';
+                setTimeout(() => loginUsername.focus(), 50);
+            }
+
+            function hideLoginOverlay() {
+                legoLoadingScreen.classList.add('hidden');
+                loginCard.classList.remove('hidden');
+                loginOverlay.classList.add('hidden');
+                document.body.classList.remove('auth-locked');
+                loginErrorMsg.textContent = '';
+                loginErrorMsg.classList.add('hidden');
+            }
+
+            function touchAuthActivity() {
+                const session = readAuthSession();
+                if (!session || !session.authenticated) return false;
+                if (isSessionExpiredBySunday(session)) {
+                    clearAuthSession();
+                    showLoginOverlay('Pazar günü otomatik çıkış kuralı nedeniyle oturumunuz kapatıldı. Lütfen tekrar giriş yapın.');
+                    return false;
+                }
+                session.lastActivity = Date.now();
+                writeAuthSession(session);
+                return true;
+            }
+
+            function verifyAuthState(showExpiredMessage = true) {
+                const session = readAuthSession();
+                if (!session || !session.authenticated) {
+                    showLoginOverlay('');
+                    return false;
+                }
+                if (isSessionExpiredBySunday(session)) {
+                    clearAuthSession();
+                    showLoginOverlay(showExpiredMessage ? 'Pazar günü otomatik çıkış kuralı nedeniyle oturumunuz kapatıldı. Lütfen tekrar giriş yapın.' : '');
+                    return false;
+                }
+                hideLoginOverlay();
+                return true;
+            }
+
+            togglePasswordBtn.addEventListener('click', () => {
+                const isHidden = loginPassword.type === 'password';
+                loginPassword.type = isHidden ? 'text' : 'password';
+                togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+                togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Şifreyi gizle' : 'Şifreyi göster');
+                eyeOpenIcon.classList.toggle('hidden', isHidden);
+                eyeClosedIcon.classList.toggle('hidden', !isHidden);
+                loginPassword.focus();
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userVal = loginUsername.value.trim();
+                const passVal = loginPassword.value;
+                if (userVal === AUTH_USERNAME && passVal === AUTH_PASSWORD) {
+                    const now = Date.now();
+                    writeAuthSession({
+                        authenticated: true,
+                        user: AUTH_USERNAME,
+                        loginAt: now,
+                        lastActivity: now
+                    });
+                    loginCard.classList.add('hidden');
+                    legoLoadingScreen.classList.remove('hidden');
+                    legoProgressBar.classList.remove('lego-progress-bar');
+                    void legoProgressBar.offsetWidth;
+                    legoProgressBar.classList.add('lego-progress-bar');
+                    if (loginTransitionTimer) clearTimeout(loginTransitionTimer);
+                    loginTransitionTimer = setTimeout(() => {
+                        loginTransitionTimer = null;
+                        hideLoginOverlay();
+                        renderTasks();
+                        renderHistoryResults();
+                        showToast('Giriş yapıldı. Her hafta Pazar günü otomatik çıkış yapılır.', 'success');
+                    }, 8000);
+                } else {
+                    loginErrorMsg.textContent = 'Kullanıcı adı veya şifre hatalı.';
+                    loginErrorMsg.classList.remove('hidden');
+                    loginPassword.focus();
+                }
+            });
+
+            // Kullanıcı işlem yaptıkça (tıklama, dokunma, tuş, odaklanma) 7 günlük süreyi yenile
+            ['pointerdown', 'keydown', 'focusin'].forEach(evtName => {
+                document.addEventListener(evtName, (e) => {
+                    if (loginOverlay.contains(e.target)) return;
+                    if (!document.body.classList.contains('auth-locked')) {
+                        touchAuthActivity();
+                    }
+                }, { passive: true });
+            });
+
+            // Sekmeye geri dönüldüğünde 7 günlük süre dolmuşsa oturumu kapat
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    verifyAuthState(true);
+                }
+            });
+
+            // Periyodik kontrol (her 1 dakikada bir)
+            setInterval(() => {
+                if (!document.body.classList.contains('auth-locked')) {
+                    verifyAuthState(true);
+                }
+            }, 60 * 1000);
+
+            verifyAuthState(false);
+
+
+            // --- KARANLIK MOD (DARK MODE) ---
+            const THEME_STORAGE_KEY = 'narin_santiye_theme_v1';
+            const darkModeToggleBtn = document.getElementById('darkModeToggleBtn');
+            const themeMoonIcon = document.getElementById('themeMoonIcon');
+            const themeSunIcon = document.getElementById('themeSunIcon');
+
+            function applyTheme(isDark) {
+                document.documentElement.classList.toggle('dark', isDark);
+                if (darkModeToggleBtn) {
+                    darkModeToggleBtn.setAttribute('aria-checked', String(isDark));
+                }
+            }
+
+            try {
+                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+                applyTheme(savedTheme === 'dark');
+            } catch (e) {}
+
+            if (darkModeToggleBtn) {
+                darkModeToggleBtn.addEventListener('click', () => {
+                    const isDarkNow = !document.documentElement.classList.contains('dark');
+                    applyTheme(isDarkNow);
+                    try {
+                        localStorage.setItem(THEME_STORAGE_KEY, isDarkNow ? 'dark' : 'light');
+                    } catch (e) {}
+                });
+            }
+
+            renderTasks();
+            initFirebase();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startApp);
+        } else {
+            startApp();
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('Service Worker kayıt hatası:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
