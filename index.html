@@ -226,6 +226,22 @@
             border-color: rgba(16, 185, 129, 0.45) !important;
             color: #d1fae5 !important;
         }
+        html.dark button[data-open-category="kazi"] {
+            background-color: rgba(12, 74, 110, 0.35) !important;
+            border-color: rgba(14, 165, 233, 0.45) !important;
+            color: #e0f2fe !important;
+        }
+        html.dark #kaziDepthFieldWrap input {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+        }
+        html.dark #taskList .bg-sky-50,
+        html.dark #historyList .bg-sky-50 {
+            background-color: rgba(12, 74, 110, 0.35) !important;
+            border-color: rgba(14, 165, 233, 0.45) !important;
+            color: #bae6fd !important;
+        }
         html.dark #openSearchBtn {
             background-color: #1e293b !important;
             border-color: #334155 !important;
@@ -672,68 +688,93 @@
     <!-- ANA İÇERİK -->
     <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5 pb-10">
 
-        <!-- 2. ORTA KISIM: Alt Alta 3 Kategori Butonu -->
+        <!-- 2. ORTA KISIM: 2x2 Kategori Butonları -->
         <section class="space-y-3 mb-6">
-            <button
-                type="button"
-                data-open-category="beton"
-                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
-            >
-                <span class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 10.5c0-1.1.7-2 1.8-2.3l6.8-1.9c1.2-.3 2.4.5 2.7 1.7l.7 2.8c.3 1.2-.5 2.4-1.7 2.7L6.5 15.4c-1.2.3-2.4-.5-2.7-1.7L3 10.5z"/>
-                            <path d="M6.8 7.6l1.7 6.8"/>
-                            <path d="M10.4 6.6l1.7 6.8"/>
-                            <path d="M2 16h19"/>
-                            <path d="M15 16v-4.5c0-.6.4-1 1-1h2.4c.4 0 .8.2 1 .6l1.3 2.4c.2.3.3.6.3 1V16"/>
-                            <path d="M16.5 12h2.2l.8 1.5h-3z"/>
-                            <circle cx="6.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
-                            <circle cx="6.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
-                            <circle cx="17.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
-                            <circle cx="17.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
-                        </svg>
+            <div class="grid grid-cols-2 gap-3">
+                <button
+                    type="button"
+                    data-open-category="beton"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-sm sm:text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 10.5c0-1.1.7-2 1.8-2.3l6.8-1.9c1.2-.3 2.4.5 2.7 1.7l.7 2.8c.3 1.2-.5 2.4-1.7 2.7L6.5 15.4c-1.2.3-2.4-.5-2.7-1.7L3 10.5z"/>
+                                <path d="M6.8 7.6l1.7 6.8"/>
+                                <path d="M10.4 6.6l1.7 6.8"/>
+                                <path d="M2 16h19"/>
+                                <path d="M15 16v-4.5c0-.6.4-1 1-1h2.4c.4 0 .8.2 1 .6l1.3 2.4c.2.3.3.6.3 1V16"/>
+                                <path d="M16.5 12h2.2l.8 1.5h-3z"/>
+                                <circle cx="6.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+                                <circle cx="6.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
+                                <circle cx="17.5" cy="17.5" r="2.2" fill="currentColor" fill-opacity="0.18"/>
+                                <circle cx="17.5" cy="17.5" r="0.7" fill="currentColor" stroke="none"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Beton Listesi</span>
                     </span>
-                    <span>Beton Listesi</span>
-                </span>
-            </button>
+                </button>
 
-            <button
-                type="button"
-                data-open-category="donati"
-                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
-            >
-                <span class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="4" y1="8" x2="20" y2="8"/>
-                            <line x1="4" y1="12" x2="20" y2="12"/>
-                            <line x1="4" y1="16" x2="20" y2="16"/>
-                            <line x1="8" y1="4" x2="8" y2="20"/>
-                            <line x1="12" y1="4" x2="12" y2="20"/>
-                            <line x1="16" y1="4" x2="16" y2="20"/>
-                        </svg>
+                <button
+                    type="button"
+                    data-open-category="donati"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 font-bold text-sm sm:text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="4" y1="8" x2="20" y2="8"/>
+                                <line x1="4" y1="12" x2="20" y2="12"/>
+                                <line x1="4" y1="16" x2="20" y2="16"/>
+                                <line x1="8" y1="4" x2="8" y2="20"/>
+                                <line x1="12" y1="4" x2="12" y2="20"/>
+                                <line x1="16" y1="4" x2="16" y2="20"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Donatı Kontrolü</span>
                     </span>
-                    <span>Donatı Kontrolü</span>
-                </span>
-            </button>
+                </button>
 
-            <button
-                type="button"
-                data-open-category="vize"
-                class="w-full min-h-[60px] px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
-            >
-                <span class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                            <path d="m9 14 2 2 4-4"/>
-                        </svg>
+                <button
+                    type="button"
+                    data-open-category="vize"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold text-sm sm:text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <path d="m9 14 2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Vize Kontrolü</span>
                     </span>
-                    <span>Vize Kontrolü</span>
-                </span>
-            </button>
+                </button>
+
+                <button
+                    type="button"
+                    data-open-category="kazi"
+                    class="w-full min-h-[60px] px-3.5 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-bold text-sm sm:text-base flex items-center justify-start transition active:scale-[0.98] shadow-sm cursor-pointer"
+                >
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="4" width="10" height="5.5" rx="1.2"/>
+                                <path d="M16 6h2.5v2.5H16"/>
+                                <path d="M4 6.75h2"/>
+                                <circle cx="11" cy="6.75" r="1.2" fill="currentColor" stroke="none"/>
+                                <path d="M11 9.5v2.5"/>
+                                <path d="M8.5 12h5"/>
+                                <path d="M11 12 6 20"/>
+                                <path d="M11 12v8"/>
+                                <path d="M11 12l5 8"/>
+                            </svg>
+                        </span>
+                        <span class="truncate">Kazı Kotu</span>
+                    </span>
+                </button>
+            </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <button
@@ -888,6 +929,10 @@
                 </button>
             </div>
             <div class="p-4 space-y-2.5">
+                <div id="kaziDepthFieldWrap" class="hidden pb-2 mb-1 border-b border-slate-100">
+                    <label for="kaziDepthInput" class="block text-xs font-semibold text-slate-600 mb-1">Kazı Derinliği</label>
+                    <input type="text" id="kaziDepthInput" maxlength="100" placeholder="Örn: -3.50 m" class="w-full min-h-[46px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                </div>
                 <button type="button" data-supervisor-choice="Ö. ARGÜN" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-900 font-bold text-sm transition active:scale-[0.98] cursor-pointer text-left flex items-center justify-between">
                     <span>Ö. ARGÜN</span>
                     <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -980,6 +1025,25 @@
                         </div>
                     </div>
 
+                    <!-- Kazı Kotu Alanları -->
+                    <div id="kaziFieldsWrap" class="hidden space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tarih *</label>
+                            <button type="button" data-open-modal-date="kazi" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-sm font-bold text-slate-800 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <span id="kaziDateLabel">25.12.2026</span>
+                                <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </button>
+                        </div>
+                        <div>
+                            <label for="kaziIsinAdi" class="block text-xs font-semibold text-slate-600 mb-1">İşin Adı *</label>
+                            <input type="text" id="kaziIsinAdi" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                        </div>
+                        <div>
+                            <label for="kaziKonum" class="block text-xs font-semibold text-slate-600 mb-1">Konum</label>
+                            <input type="text" id="kaziKonum" maxlength="200" autocapitalize="words" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition">
+                        </div>
+                    </div>
+
                     <!-- Beton Listesi Alanları -->
                     <div id="betonFieldsWrap" class="hidden space-y-3">
                         <div>
@@ -1063,6 +1127,7 @@
         };
 
         const LOCAL_STORAGE_KEY = 'gunluk_calisma_listesi_tasks_v1';
+        const PENDING_DELETES_KEY = 'gunluk_calisma_listesi_pending_deletes_v1';
         let db = null;
         let firebaseReady = false;
         let unsubscribeTasks = null;
@@ -1110,6 +1175,39 @@
             }
         }
 
+        function loadPendingDeletes() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(PENDING_DELETES_KEY) || '[]');
+                return Array.isArray(raw) ? raw.map(String) : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function savePendingDeletes(ids) {
+            try {
+                localStorage.setItem(PENDING_DELETES_KEY, JSON.stringify([...new Set(ids.map(String))]));
+            } catch (err) {
+                console.warn('Bekleyen silmeler kaydedilemedi:', err);
+            }
+        }
+
+        function enqueuePendingDelete(id) {
+            const key = String(id || '');
+            if (!key) return;
+            const queue = loadPendingDeletes();
+            if (!queue.includes(key)) {
+                queue.push(key);
+                savePendingDeletes(queue);
+            }
+        }
+
+        function removePendingDelete(id) {
+            const key = String(id || '');
+            if (!key) return;
+            savePendingDeletes(loadPendingDeletes().filter(x => x !== key));
+        }
+
         function getLocalISODate(dateObj) {
             const year = dateObj.getFullYear();
             const month = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1135,7 +1233,7 @@
             'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
         ];
 
-        const CATEGORY_ORDER = ['beton', 'donati', 'vize'];
+        const CATEGORY_ORDER = ['beton', 'donati', 'vize', 'kazi'];
         const CATEGORIES = {
             beton: {
                 label: 'Beton Listesi',
@@ -1160,6 +1258,14 @@
                 headerBg: 'bg-emerald-50 border-emerald-200 text-emerald-900',
                 badgeBg: 'bg-emerald-600 text-white',
                 btnBg: 'bg-emerald-600 hover:bg-emerald-700'
+            },
+            kazi: {
+                label: 'Kazı Kotu',
+                iconHTML: (sizeClass = 'w-5 h-5') => `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="10" height="5.5" rx="1.2"/><path d="M16 6h2.5v2.5H16"/><path d="M4 6.75h2"/><circle cx="11" cy="6.75" r="1.2" fill="currentColor" stroke="none"/><path d="M11 9.5v2.5"/><path d="M8.5 12h5"/><path d="M11 12 6 20"/><path d="M11 12v8"/><path d="M11 12l5 8"/></svg>`,
+                iconBg: 'bg-sky-600',
+                headerBg: 'bg-sky-50 border-sky-200 text-sky-900',
+                badgeBg: 'bg-sky-600 text-white',
+                btnBg: 'bg-sky-600 hover:bg-sky-700'
             }
         };
 
@@ -1231,8 +1337,25 @@
             return collection(db, 'daily_tasks');
         }
 
+        async function flushPendingDeletes() {
+            if (!firebaseReady || !db) return;
+            const queue = loadPendingDeletes();
+            if (queue.length === 0) return;
+            const remaining = [];
+            for (const id of queue) {
+                try {
+                    await deleteDoc(doc(getTasksCollectionRef(), id));
+                } catch (err) {
+                    remaining.push(id);
+                }
+            }
+            savePendingDeletes(remaining);
+        }
+
         function startApp() {
-            allTasks = loadLocalTasks();
+            const pendingSetAtStart = new Set(loadPendingDeletes());
+            allTasks = loadLocalTasks().filter(t => !pendingSetAtStart.has(String(t.id)));
+            saveLocalTasks(allTasks);
 
             const datePickerBtn = document.getElementById('datePickerBtn');
             const datePickerLabel = document.getElementById('datePickerLabel');
@@ -1292,6 +1415,13 @@
             const donatiKonum = document.getElementById('donatiKonum');
             const donatiYapiElemani = document.getElementById('donatiYapiElemani');
 
+            const kaziFieldsWrap = document.getElementById('kaziFieldsWrap');
+            const kaziDateLabel = document.getElementById('kaziDateLabel');
+            const kaziIsinAdi = document.getElementById('kaziIsinAdi');
+            const kaziKonum = document.getElementById('kaziKonum');
+            const kaziDepthFieldWrap = document.getElementById('kaziDepthFieldWrap');
+            const kaziDepthInput = document.getElementById('kaziDepthInput');
+
             const betonFieldsWrap = document.getElementById('betonFieldsWrap');
             const betonDateLabel = document.getElementById('betonDateLabel');
             const betonSaat = document.getElementById('betonSaat');
@@ -1306,6 +1436,7 @@
             const autoCapitalizeInputs = [
                 betonIsinAdi, betonKonum, betonYapiElemani, betonLaboratuvar,
                 donatiIsinAdi, donatiKonum, donatiYapiElemani,
+                kaziIsinAdi, kaziKonum,
                 vizeIsinAdi, vizeKonum, vizeAdi, vizeBelediye
             ];
 
@@ -1328,6 +1459,7 @@
                 const formatted = formatDisplayDate(modalDate);
                 if (betonDateLabel) betonDateLabel.textContent = formatted;
                 if (donatiDateLabel) donatiDateLabel.textContent = formatted;
+                if (kaziDateLabel) kaziDateLabel.textContent = formatted;
                 if (vizeDateLabel) vizeDateLabel.textContent = formatted;
                 if (modalDateSubtitle) modalDateSubtitle.textContent = formatted;
             }
@@ -1335,13 +1467,26 @@
             function openSupervisorModal(taskId) {
                 pendingSupervisorTaskId = taskId;
                 customSupervisorInput.value = '';
+                const task = allTasks.find(t => String(t.id) === String(taskId));
+                const isKazi = task && task.category === 'kazi';
+                if (kaziDepthFieldWrap) {
+                    kaziDepthFieldWrap.classList.toggle('hidden', !isKazi);
+                }
+                if (kaziDepthInput) {
+                    kaziDepthInput.value = isKazi ? (task.kaziDerinligi || '') : '';
+                }
                 supervisorModal.classList.remove('hidden');
+                if (isKazi && kaziDepthInput) {
+                    setTimeout(() => kaziDepthInput.focus(), 50);
+                }
             }
 
             function closeSupervisorModal() {
                 supervisorModal.classList.add('hidden');
                 pendingSupervisorTaskId = null;
                 customSupervisorInput.value = '';
+                if (kaziDepthInput) kaziDepthInput.value = '';
+                if (kaziDepthFieldWrap) kaziDepthFieldWrap.classList.add('hidden');
             }
 
             async function completeTaskWithSupervisor(taskId, supervisorName) {
@@ -1355,19 +1500,28 @@
                     closeSupervisorModal();
                     return;
                 }
+                const isKazi = task.category === 'kazi';
+                const kaziDerinligiVal = (isKazi && kaziDepthInput) ? kaziDepthInput.value.trim() : '';
                 task.completed = true;
                 task.sahadaKimVar = name;
+                if (isKazi) {
+                    task.kaziDerinligi = kaziDerinligiVal;
+                }
                 saveLocalTasks(allTasks);
                 closeSupervisorModal();
                 renderTasks();
                 showToast(`Saha Sorumlusu: ${name}`, 'success');
                 if (firebaseReady && db) {
                     try {
-                        await updateDoc(doc(getTasksCollectionRef(), taskId), {
+                        const updatePayload = {
                             completed: true,
                             sahadaKimVar: name,
                             updatedAt: serverTimestamp()
-                        });
+                        };
+                        if (isKazi) {
+                            updatePayload.kaziDerinligi = kaziDerinligiVal;
+                        }
+                        await updateDoc(doc(getTasksCollectionRef(), taskId), updatePayload);
                     } catch (err) {
                         console.error('Durum güncelleme hatası:', err);
                     }
@@ -1668,12 +1822,13 @@
             });
 
             function renderCardActions(task, isDone, isExpanded) {
+                const showDuplicate = task.category !== 'kazi';
                 return `
                     <div class="${isExpanded ? 'flex' : 'hidden'} items-center justify-end gap-1.5 mt-2 pt-2 border-t ${isDone ? 'border-emerald-400/70' : 'border-slate-100'} transition-all duration-200">
-                        <button type="button" data-action="duplicate" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                        ${showDuplicate ? `<button type="button" data-action="duplicate" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <span>Yeni Randevu</span>
-                        </button>
+                        </button>` : ''}
                         <button type="button" data-action="edit" data-id="${escapeHTML(task.id)}" class="min-h-[40px] px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-[0.98] transition flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                             <span>Düzenle</span>
@@ -1699,7 +1854,7 @@
                 }
 
                 emptyStateEl.classList.add('hidden');
-                const grouped = { beton: [], donati: [], vize: [] };
+                const grouped = { beton: [], donati: [], vize: [], kazi: [] };
                 tasksForDate.forEach(task => {
                     const catKey = CATEGORIES[task.category] ? task.category : 'beton';
                     grouped[catKey].push(task);
@@ -1723,6 +1878,12 @@
                     if (doneDiff !== 0) return doneDiff;
                     const timeDiff = parseTimeToMinutes(a.saat || a.time) - parseTimeToMinutes(b.saat || b.time);
                     return timeDiff !== 0 ? timeDiff : getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
+                });
+
+                grouped.kazi.sort((a, b) => {
+                    const doneDiff = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
+                    if (doneDiff !== 0) return doneDiff;
+                    return getTimestampValue(a.createdAt) - getTimestampValue(b.createdAt);
                 });
 
                 const html = CATEGORY_ORDER.map(catKey => {
@@ -1758,6 +1919,14 @@
                             detailRows = [
                                 { label: 'Konum', value: task.konum || '' },
                                 { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else if (catKey === 'kazi') {
+                            borderHover = 'border-sky-200/80 hover:border-sky-300';
+                            checkHover = 'hover:border-sky-500';
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Kazı Derinliği', value: task.kaziDerinligi || '' },
                                 { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
                             ].filter(item => item.value.trim() !== '');
                         } else {
@@ -1844,7 +2013,7 @@
                 }
 
                 historyEmptyStateEl.classList.add('hidden');
-                const grouped = { beton: [], donati: [], vize: [] };
+                const grouped = { beton: [], donati: [], vize: [], kazi: [] };
                 matched.forEach(task => {
                     const catKey = CATEGORIES[task.category] ? task.category : 'beton';
                     grouped[catKey].push(task);
@@ -1886,6 +2055,12 @@
                             detailRows = [
                                 { label: 'Konum', value: task.konum || '' },
                                 { label: 'Yapı Elemanı', value: task.yapiElemani || '' },
+                                { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
+                            ].filter(item => item.value.trim() !== '');
+                        } else if (catKey === 'kazi') {
+                            detailRows = [
+                                { label: 'Konum', value: task.konum || '' },
+                                { label: 'Kazı Derinliği', value: task.kaziDerinligi || '' },
                                 { label: 'Saha Sorumlusu', value: task.sahadaKimVar || '' }
                             ].filter(item => item.value.trim() !== '');
                         } else {
@@ -1949,7 +2124,7 @@
                 printDateLabel.textContent = formatDisplayDate(dateISO);
                 const tasksForDate = deduplicateTasks(allTasks).filter(t => t.date === dateISO);
 
-                const grouped = { beton: [], donati: [], vize: [] };
+                const grouped = { beton: [], donati: [], vize: [], kazi: [] };
                 tasksForDate.forEach(t => {
                     const catKey = CATEGORIES[t.category] ? t.category : 'beton';
                     grouped[catKey].push(t);
@@ -2109,6 +2284,7 @@
                 if (activeCategory === 'beton') {
                     defaultFieldsWrap.classList.add('hidden');
                     donatiFieldsWrap.classList.add('hidden');
+                    kaziFieldsWrap.classList.add('hidden');
                     betonFieldsWrap.classList.remove('hidden');
                     const resolved = (mode === 'edit' && task) ? resolveTaskBetonSlot(task) : { time: '', slot: '' };
                     betonSaat.value = resolved.time;
@@ -2121,13 +2297,22 @@
                 } else if (activeCategory === 'donati') {
                     defaultFieldsWrap.classList.add('hidden');
                     betonFieldsWrap.classList.add('hidden');
+                    kaziFieldsWrap.classList.add('hidden');
                     donatiFieldsWrap.classList.remove('hidden');
                     donatiIsinAdi.value = task?.isinAdi || task?.title || '';
                     donatiKonum.value = task?.konum || '';
                     donatiYapiElemani.value = task?.yapiElemani || '';
+                } else if (activeCategory === 'kazi') {
+                    defaultFieldsWrap.classList.add('hidden');
+                    betonFieldsWrap.classList.add('hidden');
+                    donatiFieldsWrap.classList.add('hidden');
+                    kaziFieldsWrap.classList.remove('hidden');
+                    kaziIsinAdi.value = task?.isinAdi || task?.title || '';
+                    kaziKonum.value = task?.konum || '';
                 } else {
                     betonFieldsWrap.classList.add('hidden');
                     donatiFieldsWrap.classList.add('hidden');
+                    kaziFieldsWrap.classList.add('hidden');
                     defaultFieldsWrap.classList.remove('hidden');
                     const resolvedVize = (mode === 'edit' && task) ? resolveTaskVizeSlot(task) : { time: '', slot: '' };
                     vizeSaat.value = resolvedVize.time;
@@ -2169,12 +2354,18 @@
                 unsubscribeTasks = onSnapshot(
                     q,
                     (snapshot) => {
+                        const pendingSet = new Set(loadPendingDeletes());
                         const mergedMap = new Map();
-                        snapshot.docs.forEach(d => mergedMap.set(d.id, { id: d.id, ...d.data() }));
+                        snapshot.docs.forEach(d => {
+                            if (!pendingSet.has(String(d.id))) {
+                                mergedMap.set(d.id, { id: d.id, ...d.data() });
+                            }
+                        });
                         allTasks = Array.from(mergedMap.values());
                         saveLocalTasks(allTasks);
                         renderTasks();
                         renderHistoryResults();
+                        flushPendingDeletes();
                     },
                     (error) => {
                         console.error('Firestore okuma hatası:', error);
@@ -2221,6 +2412,16 @@
                         isinAdi,
                         konum: toTurkishTitleCase(donatiKonum.value.trim()),
                         yapiElemani: toTurkishTitleCase(donatiYapiElemani.value.trim())
+                    };
+                } else if (activeCategory === 'kazi') {
+                    const isinAdi = toTurkishTitleCase(kaziIsinAdi.value.trim());
+                    if (!isinAdi) {
+                        showToast('Lütfen İşin Adı alanını doldurun.', 'error');
+                        return;
+                    }
+                    payload = {
+                        isinAdi,
+                        konum: toTurkishTitleCase(kaziKonum.value.trim())
                     };
                 } else {
                     const saat = vizeSaat.value.trim();
@@ -2291,7 +2492,7 @@
                 } catch (err) {
                     console.error('Kayıt hatası:', err);
                     closeTaskModal();
-                    showToast('Kayıt yerel olarak eklendi.', 'info');
+                    showToast('Buluta eşitlenemedi, yerel kaydedildi.', 'info');
                 } finally {
                     resetSaveButton();
                 }
@@ -2315,36 +2516,54 @@
                         } else {
                             task.completed = false;
                             task.sahadaKimVar = '';
+                            if (task.category === 'kazi') task.kaziDerinligi = '';
                             saveLocalTasks(allTasks);
                             renderTasks();
                             if (firebaseReady && db) {
                                 try {
-                                    await updateDoc(doc(getTasksCollectionRef(), id), {
+                                    const resetPayload = {
                                         completed: false,
                                         sahadaKimVar: '',
                                         updatedAt: serverTimestamp()
-                                    });
+                                    };
+                                    if (task.category === 'kazi') resetPayload.kaziDerinligi = '';
+                                    await updateDoc(doc(getTasksCollectionRef(), id), resetPayload);
                                 } catch (err) {
                                     console.error('Durum güncelleme hatası:', err);
                                 }
                             }
                         }
                     } else if (action === 'duplicate') {
+                        expandedTaskId = null;
+                        renderTasks();
                         openTaskModal({ mode: 'duplicate', category: task.category || 'beton', task });
                     } else if (action === 'edit') {
+                        expandedTaskId = null;
+                        renderTasks();
                         openTaskModal({ mode: 'edit', category: task.category || 'beton', task });
                     } else if (action === 'delete') {
-                        if (String(expandedTaskId) === String(id)) expandedTaskId = null;
+                        const ok = window.confirm('Bu kayıt silinsin mi?');
+                        expandedTaskId = null;
+                        if (!ok) {
+                            renderTasks();
+                            return;
+                        }
                         allTasks = allTasks.filter(t => String(t.id) !== String(id));
                         saveLocalTasks(allTasks);
+                        enqueuePendingDelete(id);
                         renderTasks();
-                        showToast('İş silindi.', 'info');
+                        renderHistoryResults();
                         if (firebaseReady && db) {
                             try {
                                 await deleteDoc(doc(getTasksCollectionRef(), id));
+                                removePendingDelete(id);
+                                showToast('İş silindi.', 'info');
                             } catch (err) {
-                                console.error('Silme hatası:', err);
+                                console.warn('Silme kuyruğa alındı:', err);
+                                showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
                             }
+                        } else {
+                            showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
                         }
                     }
                     return;
@@ -2357,12 +2576,17 @@
                 renderTasks();
             });
 
+            window.addEventListener('online', () => {
+                flushPendingDeletes();
+            });
+
             function initFirebase() {
                 try {
                     const app = initializeApp(firebaseConfig);
                     db = getFirestore(app);
                     firebaseReady = true;
                     subscribeToAllTasks();
+                    flushPendingDeletes();
                 } catch (err) {
                     console.error('Firebase başlatma hatası:', err);
                 }
