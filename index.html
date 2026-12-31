@@ -151,6 +151,7 @@
         html.dark #emptyState,
         html.dark #historyEmptyState,
         html.dark #calendarModal > div,
+        html.dark #deleteModal > div,
         html.dark #supervisorModal > div,
         html.dark #taskModal > div {
             background-color: #0f172a !important;
@@ -159,6 +160,7 @@
         }
         html.dark #taskModal .border-slate-100,
         html.dark #calendarModal .border-slate-100,
+        html.dark #deleteModal .border-slate-100,
         html.dark #supervisorModal .border-slate-100 {
             border-color: #1e293b !important;
         }
@@ -175,6 +177,17 @@
             border-color: #334155 !important;
             color: #f1f5f9 !important;
         }
+
+        html.dark #deleteModal .bg-rose-50\/70 {
+            background-color: rgba(136, 19, 55, 0.35) !important;
+        }
+        html.dark #deleteModal .text-rose-950 { color: #ffe4e6 !important; }
+        html.dark #cancelDeleteModalBtn {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
         html.dark #supervisorModal button[data-supervisor-choice]:hover {
             background-color: rgba(6, 78, 59, 0.4) !important;
             border-color: #10b981 !important;
@@ -951,6 +964,30 @@
         </div>
     </div>
 
+
+    <!-- SİLME ONAY MODALI (Tarayıcı penceresi yerine uygulama içi modal) -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xs overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-rose-50/70">
+                <h3 class="font-bold text-rose-950 text-base">Kayıt Sil</h3>
+                <button type="button" id="closeDeleteModalBtn" class="min-w-[40px] min-h-[40px] -mr-2 text-slate-500 hover:text-slate-700 flex items-center justify-center rounded-xl cursor-pointer" aria-label="Kapat">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-4 space-y-4">
+                <p class="text-sm font-semibold text-slate-800 text-center">Bu kayıt silinsin mi?</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="cancelDeleteModalBtn" class="min-h-[46px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm transition cursor-pointer">
+                        İptal
+                    </button>
+                    <button type="button" id="confirmDeleteModalBtn" class="min-h-[46px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition cursor-pointer shadow-sm">
+                        Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 3. MODAL: EKLEME / DÜZENLEME PENCERESİ (Üst ve alt sabit, orta kaydırılabilir) -->
     <div id="taskModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4">
         <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md max-h-[92dvh] flex flex-col overflow-hidden">
@@ -1364,6 +1401,50 @@
             const calNextMonth = document.getElementById('calNextMonth');
             const calMonthYear = document.getElementById('calMonthYear');
             const calDaysGrid = document.getElementById('calDaysGrid');
+
+            const deleteModal = document.getElementById('deleteModal');
+            const closeDeleteModalBtn = document.getElementById('closeDeleteModalBtn');
+            const cancelDeleteModalBtn = document.getElementById('cancelDeleteModalBtn');
+            const confirmDeleteModalBtn = document.getElementById('confirmDeleteModalBtn');
+            let pendingDeleteTaskId = null;
+
+            function openDeleteModal(taskId) {
+                pendingDeleteTaskId = taskId;
+                deleteModal.classList.remove('hidden');
+            }
+
+            function closeDeleteModal() {
+                deleteModal.classList.add('hidden');
+                pendingDeleteTaskId = null;
+            }
+
+            closeDeleteModalBtn.addEventListener('click', closeDeleteModal);
+            cancelDeleteModalBtn.addEventListener('click', closeDeleteModal);
+            deleteModal.addEventListener('click', (e) => {
+                if (e.target === deleteModal) closeDeleteModal();
+            });
+            confirmDeleteModalBtn.addEventListener('click', async () => {
+                const id = pendingDeleteTaskId;
+                closeDeleteModal();
+                if (!id) return;
+                allTasks = allTasks.filter(t => String(t.id) !== String(id));
+                saveLocalTasks(allTasks);
+                enqueuePendingDelete(id);
+                renderTasks();
+                renderHistoryResults();
+                if (firebaseReady && db) {
+                    try {
+                        await deleteDoc(doc(getTasksCollectionRef(), id));
+                        removePendingDelete(id);
+                        showToast('İş silindi.', 'info');
+                    } catch (err) {
+                        console.warn('Silme kuyruğa alındı:', err);
+                        showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
+                    }
+                } else {
+                    showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
+                }
+            });
 
             const supervisorModal = document.getElementById('supervisorModal');
             const closeSupervisorModalBtn = document.getElementById('closeSupervisorModalBtn');
@@ -2542,29 +2623,9 @@
                         renderTasks();
                         openTaskModal({ mode: 'edit', category: task.category || 'beton', task });
                     } else if (action === 'delete') {
-                        const ok = window.confirm('Bu kayıt silinsin mi?');
                         expandedTaskId = null;
-                        if (!ok) {
-                            renderTasks();
-                            return;
-                        }
-                        allTasks = allTasks.filter(t => String(t.id) !== String(id));
-                        saveLocalTasks(allTasks);
-                        enqueuePendingDelete(id);
                         renderTasks();
-                        renderHistoryResults();
-                        if (firebaseReady && db) {
-                            try {
-                                await deleteDoc(doc(getTasksCollectionRef(), id));
-                                removePendingDelete(id);
-                                showToast('İş silindi.', 'info');
-                            } catch (err) {
-                                console.warn('Silme kuyruğa alındı:', err);
-                                showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
-                            }
-                        } else {
-                            showToast('Silme kuyruğa alındı, bağlantı gelince eşitlenecek.', 'info');
-                        }
+                        openDeleteModal(id);
                     }
                     return;
                 }
