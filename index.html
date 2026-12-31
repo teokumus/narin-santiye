@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Narin Yapı Denetim Şantiye Defteri</title>
     <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#0b1120" id="themeColorMeta">
     <link rel="apple-touch-icon" href="./icon-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2855,6 +2855,10 @@
 
             function applyTheme(isDark) {
                 document.documentElement.classList.toggle('dark', isDark);
+                const themeMeta = document.getElementById('themeColorMeta');
+                if (themeMeta) {
+                    themeMeta.setAttribute('content', isDark ? '#0b1120' : '#f4f6f9');
+                }
                 if (darkModeToggleBtn) {
                     darkModeToggleBtn.setAttribute('aria-checked', String(isDark));
                 }
@@ -2863,7 +2867,9 @@
             try {
                 const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
                 applyTheme(savedTheme === 'dark');
-            } catch (e) {}
+            } catch (e) {
+                applyTheme(false);
+            }
 
             if (darkModeToggleBtn) {
                 darkModeToggleBtn.addEventListener('click', () => {
